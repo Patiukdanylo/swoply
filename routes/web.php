@@ -6,10 +6,13 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
+use App\Http\Controllers\MarketplaceController;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [MarketplaceController::class, 'index'])->name('home');
+
+// Add item page
+Route::get('/add-item', [MarketplaceController::class, 'create'])->name('add-item');
+
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
