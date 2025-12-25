@@ -17,6 +17,8 @@ class Product extends Model
         'price',
         'stock',
         'status',
+        'condition',
+        'location',
     ];
 
     public function category()
@@ -32,5 +34,10 @@ class Product extends Model
     public function favouritedBy()
     {
         return $this->belongsToMany(User::class, 'favourites');
+    }
+
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
     }
 }
