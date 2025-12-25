@@ -10,6 +10,7 @@ use App\Livewire\ListingsIndex;
 use App\Livewire\CreateListing;
 use App\Livewire\ShowListing;
 use App\Livewire\EditListing;
+use App\Livewire\SwipeBrowser;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\MarketplaceController;
@@ -28,6 +29,7 @@ Route::name('public.')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/listing/create', CreateListing::class)->name('listing.create');
     Route::get('/listing/{listing}/edit', EditListing::class)->name('listing.edit');
+    Route::get('/swipe', SwipeBrowser::class)->name('swipe');
 });
 
 // Public listing detail page

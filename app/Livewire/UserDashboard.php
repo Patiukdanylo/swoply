@@ -11,12 +11,25 @@ class UserDashboard extends Component
 {
     public int $listingsCount = 0;
     public int $favouritesCount = 0;
+    public string $activeTab = 'listings';
 
     public function mount(): void
     {
         $user = Auth::user();
         $this->listingsCount = $user->listings()->count();
         $this->favouritesCount = $user->favourites()->count();
+    }
+
+    public function setTab(string $tab): void
+    {
+        $this->activeTab = $tab;
+    }
+
+    public function removeFavourite(int $productId): void
+    {
+        Auth::user()->favourites()->detach($productId);
+        $this->favouritesCount--;
+        session()->flash('success', 'Removed from favourites.');
     }
 
     public function deleteListing(int $listingId): void
