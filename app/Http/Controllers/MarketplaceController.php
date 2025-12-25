@@ -17,7 +17,7 @@ class MarketplaceController extends Controller
             ->get(['id', 'name', 'slug']);
 
         $productsQuery = Product::query()
-            ->with(['user', 'category'])
+            ->with(['user', 'category', 'images'])
             ->where('status', 'active')
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {

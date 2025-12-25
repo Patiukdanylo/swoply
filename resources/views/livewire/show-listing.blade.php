@@ -1,0 +1,143 @@
+<div class="mx-auto max-w-4xl px-4 py-8">
+    <!-- Back Button -->
+    <div class="mb-6">
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Back to listings
+        </a>
+    </div>
+
+    @if (session('success'))
+        <div class="mb-4 rounded-lg bg-green-100 p-4 text-green-700">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Images Section -->
+        <div>
+            @if($listing->images->count() > 0)
+                <div class="space-y-4">
+                    <div class="aspect-square overflow-hidden rounded-xl bg-gray-100">
+                        <img 
+                            src="{{ asset('storage/' . $listing->images->first()->image_path) }}" 
+                            alt="{{ $listing->title }}"
+                            class="h-full w-full object-cover"
+                        >
+                    </div>
+                    @if($listing->images->count() > 1)
+                        <div class="grid grid-cols-4 gap-2">
+                            @foreach($listing->images as $image)
+                                <div class="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                                    <img 
+                                        src="{{ asset('storage/' . $image->image_path) }}" 
+                                        alt="{{ $listing->title }}"
+                                        class="h-full w-full object-cover"
+                                    >
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @else
+                <div class="flex aspect-square items-center justify-center rounded-xl bg-gray-100">
+                    <div class="text-center text-gray-400">
+                        <svg class="mx-auto h-16 w-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="mt-2">No images</p>
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        <!-- Details Section -->
+        <div>
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">{{ $listing->title }}</h1>
+                    <p class="mt-1 text-3xl font-bold text-gray-900">${{ number_format($listing->price, 2) }}</p>
+                </div>
+                
+                <!-- Favourite Button -->
+                @auth
+                    <button
+                        wire:click="toggleFavourite"
+                        class="rounded-full p-2 transition {{ $isFavourited ? 'bg-red-100 text-red-500' : 'bg-gray-100 text-gray-400 hover:bg-gray-200' }}"
+                    >
+                        <svg class="h-6 w-6" fill="{{ $isFavourited ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                @endauth
+            </div>
+
+            <!-- Meta Info -->
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
+                    {{ $listing->category?->name ?? 'No category' }}
+                </span>
+                <span class="rounded-full bg-gray-100 px-3 py-1 text-sm capitalize text-gray-700">
+                    {{ $listing->condition ?? 'Unknown' }}
+                </span>
+                @if($listing->location)
+                    <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
+                        📍 {{ $listing->location }}
+                    </span>
+                @endif
+            </div>
+
+            <!-- Description -->
+            <div class="mt-6">
+                <h2 class="font-semibold text-gray-900">Description</h2>
+                <p class="mt-2 whitespace-pre-line text-gray-600">{{ $listing->description }}</p>
+            </div>
+
+            <!-- Seller Info -->
+            <div class="mt-6 rounded-xl border bg-gray-50 p-4">
+                <h2 class="font-semibold text-gray-900">Seller</h2>
+                <div class="mt-2 flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 font-semibold text-gray-600">
+                        {{ $listing->user?->initials() ?? '?' }}
+                    </div>
+                    <div>
+                        <p class="font-medium text-gray-900">{{ $listing->user?->name ?? 'Unknown' }}</p>
+                        <p class="text-sm text-gray-500">Member since {{ $listing->user?->created_at?->format('M Y') }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 space-y-3">
+                @auth
+                    @if(Auth::id() === $listing->user_id)
+                        <a 
+                            href="{{ route('listing.edit', $listing->id) }}" 
+                            class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                        >
+                            Edit Listing
+                        </a>
+                    @else
+                        <button class="w-full rounded-lg bg-gray-900 px-4 py-3 font-semibold text-white transition hover:bg-gray-800">
+                            Contact Seller
+                        </button>
+                    @endif
+                @else
+                    <a 
+                        href="{{ route('login') }}" 
+                        class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                    >
+                        Login to Contact Seller
+                    </a>
+                @endauth
+            </div>
+
+            <!-- Listing Meta -->
+            <div class="mt-6 text-sm text-gray-500">
+                <p>Listed {{ $listing->created_at->diffForHumans() }}</p>
+            </div>
+        </div>
+    </div>
+</div>

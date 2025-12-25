@@ -4,7 +4,7 @@
             <div>&copy; {{ date('Y') }} Swipe Marketplace</div>
             <div class="flex gap-4">
                 <a href="{{ route('home') }}" class="hover:underline">Home</a>
-                <a href="{{ route('add-item') }}" class="hover:underline">Add Item</a>
+                <a href="{{ route('listing.create') }}" class="hover:underline">Add Item</a>
             </div>
         </div>
     </div>
