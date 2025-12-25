@@ -6,7 +6,9 @@
 
         <nav class="flex items-center gap-4 text-sm">
             <a href="{{ route('home') }}" class="hover:underline">Home</a>
-            <a href="{{ route('add-item') }}" class="hover:underline">Add Item</a>
+            @auth
+                <a href="{{ route('listing.create') }}" class="hover:underline">Sell Item</a>
+            @endauth
 
             @guest
                 <a href="{{ route('login') }}" class="hover:underline">Login</a>

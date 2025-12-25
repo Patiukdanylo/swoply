@@ -7,6 +7,9 @@ use App\Livewire\Settings\TwoFactor;
 use App\Livewire\UserDashboard;
 use App\Livewire\AdminDashboard;
 use App\Livewire\ListingsIndex;
+use App\Livewire\CreateListing;
+use App\Livewire\ShowListing;
+use App\Livewire\EditListing;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\MarketplaceController;
@@ -21,6 +24,15 @@ Route::name('public.')->group(function () {
     Route::get('/listings', ListingsIndex::class)->name('listings.index');
 });
 
+// Listing routes (create must come before {listing} wildcard)
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/listing/create', CreateListing::class)->name('listing.create');
+    Route::get('/listing/{listing}/edit', EditListing::class)->name('listing.edit');
+});
+
+// Public listing detail page
+Route::get('/listing/{listing}', ShowListing::class)->name('listing.show');
+
 // Alias for home route
 Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 
@@ -31,7 +43,6 @@ Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 */
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', UserDashboard::class)->name('dashboard');
-    Route::get('/add-item', [MarketplaceController::class, 'create'])->name('add-item');
 });
 
 Route::middleware(['auth'])->group(function () {

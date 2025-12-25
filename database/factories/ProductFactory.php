@@ -18,6 +18,8 @@ class ProductFactory extends Factory
             'price' => $this->faker->randomFloat(2, 10, 200),
             'stock' => $this->faker->numberBetween(0, 200),
             'status' => 'active',
+            'condition' => $this->faker->randomElement(['new', 'used', 'refurbished']),
+            'location' => $this->faker->city(),
         ];
     }
 }
