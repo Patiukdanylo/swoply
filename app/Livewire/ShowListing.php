@@ -40,6 +40,6 @@ class ShowListing extends Component
     public function render()
     {
         return view('livewire.show-listing')
-            ->layout('components.layouts.app', ['title' => $this->listing->title]);
+            ->layout('components.layouts.marketplace', ['title' => $this->listing->title]);
     }
 }

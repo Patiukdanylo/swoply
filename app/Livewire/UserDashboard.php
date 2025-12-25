@@ -4,6 +4,8 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Product;
 
 class UserDashboard extends Component
 {
@@ -17,9 +19,32 @@ class UserDashboard extends Component
         $this->favouritesCount = $user->favourites()->count();
     }
 
+    public function deleteListing(int $listingId): void
+    {
+        $listing = Product::where('id', $listingId)
+            ->where('user_id', Auth::id())
+            ->first();
+
+        if ($listing) {
+            foreach ($listing->images as $image) {
+                Storage::disk('public')->delete($image->image_path);
+                $image->delete();
+            }
+            $listing->delete();
+            $this->listingsCount--;
+            session()->flash('success', 'Listing deleted successfully.');
+        }
+    }
+
     public function render()
     {
-        return view('livewire.user-dashboard')
-            ->layout('components.layouts.app', ['title' => 'Dashboard']);
+        $user = Auth::user();
+        $listings = $user->listings()->with(['category', 'images'])->latest()->get();
+        $favourites = $user->favourites()->with(['category', 'images', 'user'])->get();
+
+        return view('livewire.user-dashboard', [
+            'listings' => $listings,
+            'favourites' => $favourites,
+        ])->layout('components.layouts.app', ['title' => 'Dashboard']);
     }
 }
