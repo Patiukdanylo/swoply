@@ -63,6 +63,21 @@
                         <a href="{{ route('home') }}" class="underline">Clear filters</a>
                     </div>
                 @endif
+
+                @auth
+                    <div class="mt-6 flex items-center gap-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 p-4 text-white">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold">Try Swipe Mode!</p>
+                            <p class="text-sm text-white/80">Swipe through items like a dating app</p>
+                        </div>
+                        <a href="{{ route('swipe') }}" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-white/90">
+                            Start Swiping
+                        </a>
+                    </div>
+                @endauth
             </div>
         </div>
 
