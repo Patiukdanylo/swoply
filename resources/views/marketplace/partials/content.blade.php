@@ -176,23 +176,23 @@
         </form>
     </section>
 
-    <!-- Swipe Mode Banner -->
+    <!-- Discover Banner -->
     <section class="mb-10">
-        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-coral to-coral/80 p-8 shadow-lg shadow-coral/20">
-            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
-            <div class="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-lavender via-sky to-mint p-8 shadow-lg">
+            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/20 blur-2xl"></div>
             <div class="relative flex items-center gap-6">
                 <div class="hidden h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm sm:flex">
-                    <svg class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <h3 class="text-xl font-bold text-white">Try Swipe Mode!</h3>
-                    <p class="mt-1 text-white/80">Discover items by swiping left or right — just like a dating app!</p>
+                    <h3 class="text-xl font-bold text-white">Try Discover Mode!</h3>
+                    <p class="mt-1 text-white/80">Explore items one by one with filters — save what you like!</p>
                 </div>
-                <a href="{{ route('swipe') }}" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-coral shadow-md transition-all duration-200 hover:scale-105 hover:shadow-lg">
-                    Start Swiping
+                <a href="{{ route('swipe') }}" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-lavender shadow-md transition-all duration-200 hover:scale-105 hover:shadow-lg">
+                    Start Exploring
                 </a>
             </div>
         </div>

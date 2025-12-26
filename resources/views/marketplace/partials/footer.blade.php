@@ -23,7 +23,7 @@
                         <a href="{{ route('listing.create') }}" class="text-sm text-slate transition-colors hover:text-coral">Sell an Item</a>
                     </li>
                     <li>
-                        <a href="{{ route('swipe') }}" class="text-sm text-slate transition-colors hover:text-coral">Swipe Mode</a>
+                        <a href="{{ route('swipe') }}" class="text-sm text-slate transition-colors hover:text-coral">Discover</a>
                     </li>
                     <li>
                         <a href="{{ route('dashboard') }}" class="text-sm text-slate transition-colors hover:text-coral">My Dashboard</a>
