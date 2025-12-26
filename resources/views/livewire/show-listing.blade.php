@@ -103,7 +103,14 @@
                         {{ $listing->user?->initials() ?? '?' }}
                     </div>
                     <div>
-                        <p class="font-medium text-gray-900">{{ $listing->user?->name ?? 'Unknown' }}</p>
+                        <div class="flex items-center gap-2">
+                            <p class="font-medium text-gray-900">{{ $listing->user?->name ?? 'Unknown' }}</p>
+                            @if($listing->user?->averageRating())
+                                <span class="rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-medium text-yellow-700">
+                                    ★ {{ $listing->user->averageRating() }}
+                                </span>
+                            @endif
+                        </div>
                         <p class="text-sm text-gray-500">Member since {{ $listing->user?->created_at?->format('M Y') }}</p>
                     </div>
                 </div>
@@ -138,6 +145,101 @@
             <div class="mt-6 text-sm text-gray-500">
                 <p>Listed {{ $listing->created_at->diffForHumans() }}</p>
             </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="mt-12">
+        <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold text-gray-900">
+                Reviews
+                @if($listing->reviews->count() > 0)
+                    <span class="ml-2 text-sm font-normal text-gray-500">
+                        ({{ $listing->reviews->count() }}) · {{ $listing->averageRating() }} ★
+                    </span>
+                @endif
+            </h2>
+            @auth
+                @if(Auth::id() !== $listing->user_id && !$hasReviewed)
+                    <button 
+                        wire:click="$toggle('showReviewForm')"
+                        class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800"
+                    >
+                        Write Review
+                    </button>
+                @endif
+            @endauth
+        </div>
+
+        <!-- Review Form -->
+        @if($showReviewForm)
+            <div class="mt-4 rounded-xl border bg-gray-50 p-4">
+                <form wire:submit="submitReview">
+                    <div class="mb-4">
+                        <label class="mb-2 block text-sm font-medium text-gray-700">Rating</label>
+                        <div class="flex gap-2">
+                            @for($i = 1; $i <= 5; $i++)
+                                <button 
+                                    type="button" 
+                                    wire:click="$set('reviewRating', {{ $i }})"
+                                    class="text-2xl {{ $reviewRating >= $i ? 'text-yellow-400' : 'text-gray-300' }} hover:text-yellow-400"
+                                >
+                                    ★
+                                </button>
+                            @endfor
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="mb-2 block text-sm font-medium text-gray-700">Comment (optional)</label>
+                        <textarea
+                            wire:model="reviewComment"
+                            rows="3"
+                            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none"
+                            placeholder="Share your experience..."
+                        ></textarea>
+                        @error('reviewComment') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800">
+                            Submit Review
+                        </button>
+                        <button type="button" wire:click="$set('showReviewForm', false)" class="rounded-lg border px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        @endif
+
+        <!-- Reviews List -->
+        <div class="mt-6 space-y-4">
+            @forelse($listing->reviews as $review)
+                <div class="rounded-xl border bg-white p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 font-semibold text-gray-600">
+                                {{ $review->user?->initials() ?? '?' }}
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">{{ $review->user?->name ?? 'Anonymous' }}</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-yellow-400">
+                                        @for($i = 1; $i <= 5; $i++)
+                                            <span class="{{ $review->rating >= $i ? '' : 'text-gray-300' }}">★</span>
+                                        @endfor
+                                    </span>
+                                    <span class="text-xs text-gray-500">{{ $review->created_at->diffForHumans() }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if($review->comment)
+                        <p class="mt-3 text-gray-600">{{ $review->comment }}</p>
+                    @endif
+                </div>
+            @empty
+                <p class="text-center text-gray-500">No reviews yet. Be the first to review!</p>
+            @endforelse
         </div>
     </div>
 </div>

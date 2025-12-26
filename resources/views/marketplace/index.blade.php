@@ -119,6 +119,11 @@
                                         <span class="rounded-full bg-gray-100 px-2 py-1">
                                             Seller: {{ $product->user?->name ?? 'Unknown' }}
                                         </span>
+                                        @if($product->averageRating())
+                                            <span class="rounded-full bg-yellow-100 px-2 py-1 text-yellow-700">
+                                                ★ {{ $product->averageRating() }}
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                             </article>
