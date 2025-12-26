@@ -14,12 +14,15 @@ use Livewire\Component;
 class Register extends Component
 {
     public string $name = '';
-
     public string $email = '';
-
     public string $password = '';
-
     public string $password_confirmation = '';
+    public string $phone = '';
+    public string $address = '';
+    public string $city = '';
+    public string $postal_code = '';
+    public string $country = '';
+    public ?string $date_of_birth = null;
 
     /**
      * Handle an incoming registration request.
@@ -30,6 +33,12 @@ class Register extends Component
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:100'],
+            'postal_code' => ['required', 'string', 'max:20'],
+            'country' => ['required', 'string', 'max:100'],
+            'date_of_birth' => ['required', 'date', 'before:today', 'after:1900-01-01'],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);

@@ -11,16 +11,28 @@ use Livewire\Component;
 class Profile extends Component
 {
     public string $name = '';
-
     public string $email = '';
+    public string $phone = '';
+    public string $address = '';
+    public string $city = '';
+    public string $postal_code = '';
+    public string $country = '';
+    public ?string $date_of_birth = null;
 
     /**
      * Mount the component.
      */
     public function mount(): void
     {
-        $this->name = Auth::user()->name;
-        $this->email = Auth::user()->email;
+        $user = Auth::user();
+        $this->name = $user->name;
+        $this->email = $user->email;
+        $this->phone = $user->phone ?? '';
+        $this->address = $user->address ?? '';
+        $this->city = $user->city ?? '';
+        $this->postal_code = $user->postal_code ?? '';
+        $this->country = $user->country ?? '';
+        $this->date_of_birth = $user->date_of_birth?->format('Y-m-d');
     }
 
     /**
@@ -32,7 +44,6 @@ class Profile extends Component
 
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
-
             'email' => [
                 'required',
                 'string',
@@ -41,6 +52,12 @@ class Profile extends Component
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id),
             ],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:100'],
+            'postal_code' => ['required', 'string', 'max:20'],
+            'country' => ['required', 'string', 'max:100'],
+            'date_of_birth' => ['required', 'date', 'before:today', 'after:1900-01-01'],
         ]);
 
         $user->fill($validated);
