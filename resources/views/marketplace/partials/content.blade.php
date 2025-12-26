@@ -1,63 +1,112 @@
-<div class="mx-auto max-w-6xl px-4 py-8">
-    <!-- Hero / Search Section -->
-    <div class="rounded-2xl border bg-gradient-to-br from-gray-50 to-white p-6 sm:p-10">
-        <div class="max-w-2xl">
-            <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Marketplace</h1>
-            <p class="mt-3 text-sm text-gray-600 sm:text-base">
-                Discover listings from the community. Search, filter by category, and find your next deal.
-            </p>
+<div class="mx-auto max-w-7xl px-6 py-10">
+    @guest
+    <!-- Hero Section with Logo (only for guests) -->
+    <section class="mb-16 flex flex-col items-center justify-center py-16 text-center">
+        <a href="{{ route('home') }}" class="mb-8 transition-transform duration-300 hover:scale-105">
+            <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-24 w-auto">
+        </a>
+        <h1 class="text-4xl font-bold text-jet sm:text-5xl">
+            The Best Marketplace
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-slate">
+            Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="{{ route('register') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
+                Get Started
+            </a>
+            <a href="#listings" class="rounded-full bg-white px-8 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50 hover:shadow-md">
+                Browse Items
+            </a>
+        </div>
+    </section>
+    @endguest
 
-            <!-- Search & Filter Form -->
-            <form method="GET" action="{{ route('home') }}" class="mt-6 space-y-4">
-                <!-- Row 1: Search + Category + Submit -->
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
-                    <div class="sm:col-span-6">
-                        <label for="q" class="sr-only">Search</label>
+    <!-- Popular Categories Section (3-column) -->
+    <section class="mb-12">
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-xl font-semibold text-jet">Popular Categories</h2>
+            <a href="{{ route('home') }}" class="text-sm font-medium text-coral transition-colors hover:text-coral/80">View all</a>
+        </div>
+        @php
+            $categoryColors = ['coral', 'mint', 'lavender', 'gold', 'rose', 'sky'];
+        @endphp
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach(($categories ?? [])->take(6) as $index => $category)
+                @php $color = $categoryColors[$index % count($categoryColors)]; @endphp
+                <a href="{{ route('home', ['category' => $category->slug]) }}" 
+                   class="group relative flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-silver/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-{{ $color }}/30">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-{{ $color }}/20 to-{{ $color }}/5 text-{{ $color }} transition-transform duration-300 group-hover:scale-110">
+                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <span class="font-medium text-jet">{{ $category->name }}</span>
+                        <p class="mt-0.5 text-sm text-slate">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
+                    </div>
+                    <svg class="h-5 w-5 text-silver transition-all duration-300 group-hover:translate-x-1 group-hover:text-{{ $color }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="mb-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-silver/30">
+        <form method="GET" action="{{ route('home') }}" class="space-y-5">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
+                <div class="md:col-span-4">
+                    <label for="q" class="mb-2 block text-xs font-medium uppercase tracking-wide text-slate">Search</label>
+                    <div class="relative">
                         <input
                             id="q"
                             name="q"
                             value="{{ $search ?? '' }}"
                             type="text"
-                            placeholder="Search items (title or description)…"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                            placeholder="What are you looking for?"
+                            class="w-full rounded-full border-0 bg-zinc-50 py-3 pl-11 pr-4 text-sm text-jet ring-1 ring-silver/50 transition-all duration-200 placeholder:text-slate/50 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
                         >
-                    </div>
-
-                    <div class="sm:col-span-3">
-                        <label for="category" class="sr-only">Category</label>
-                        <select
-                            id="category"
-                            name="category"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-                        >
-                            <option value="">All categories</option>
-                            @foreach(($categories ?? []) as $category)
-                                <option value="{{ $category->slug }}" @selected(($categorySlug ?? '') === $category->slug)>
-                                    {{ $category->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="sm:col-span-3">
-                        <label for="condition" class="sr-only">Condition</label>
-                        <select
-                            id="condition"
-                            name="condition"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-                        >
-                            <option value="">All conditions</option>
-                            <option value="new" @selected(($condition ?? '') === 'new')>New</option>
-                            <option value="used" @selected(($condition ?? '') === 'used')>Used</option>
-                            <option value="refurbished" @selected(($condition ?? '') === 'refurbished')>Refurbished</option>
-                        </select>
+                        <svg class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
                     </div>
                 </div>
 
-                <!-- Row 2: Price Range + Location + Submit -->
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
-                    <div class="sm:col-span-2">
-                        <label for="min_price" class="sr-only">Min Price</label>
+                <div class="md:col-span-2">
+                    <label for="category" class="mb-2 block text-xs font-medium uppercase tracking-wide text-slate">Category</label>
+                    <select
+                        id="category"
+                        name="category"
+                        class="w-full appearance-none rounded-full border-0 bg-zinc-50 py-3 pl-4 pr-10 text-sm text-jet ring-1 ring-silver/50 transition-all duration-200 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
+                    >
+                        <option value="">All categories</option>
+                        @foreach(($categories ?? []) as $category)
+                            <option value="{{ $category->slug }}" @selected(($categorySlug ?? '') === $category->slug)>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="condition" class="mb-2 block text-xs font-medium uppercase tracking-wide text-slate">Condition</label>
+                    <select
+                        id="condition"
+                        name="condition"
+                        class="w-full appearance-none rounded-full border-0 bg-zinc-50 py-3 pl-4 pr-10 text-sm text-jet ring-1 ring-silver/50 transition-all duration-200 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
+                    >
+                        <option value="">All conditions</option>
+                        <option value="new" @selected(($condition ?? '') === 'new')>New</option>
+                        <option value="used" @selected(($condition ?? '') === 'used')>Used</option>
+                        <option value="refurbished" @selected(($condition ?? '') === 'refurbished')>Refurbished</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="mb-2 block text-xs font-medium uppercase tracking-wide text-slate">Price Range</label>
+                    <div class="flex gap-2">
                         <input
                             id="min_price"
                             name="min_price"
@@ -65,13 +114,9 @@
                             type="number"
                             min="0"
                             step="0.01"
-                            placeholder="Min $"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                            placeholder="Min"
+                            class="w-full rounded-full border-0 bg-zinc-50 py-3 px-4 text-sm text-jet ring-1 ring-silver/50 transition-all duration-200 placeholder:text-slate/50 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
                         >
-                    </div>
-
-                    <div class="sm:col-span-2">
-                        <label for="max_price" class="sr-only">Max Price</label>
                         <input
                             id="max_price"
                             name="max_price"
@@ -79,139 +124,182 @@
                             type="number"
                             min="0"
                             step="0.01"
-                            placeholder="Max $"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                            placeholder="Max"
+                            class="w-full rounded-full border-0 bg-zinc-50 py-3 px-4 text-sm text-jet ring-1 ring-silver/50 transition-all duration-200 placeholder:text-slate/50 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
                         >
-                    </div>
-
-                    <div class="sm:col-span-4">
-                        <label for="location" class="sr-only">Location</label>
-                        <input
-                            id="location"
-                            name="location"
-                            value="{{ $location ?? '' }}"
-                            type="text"
-                            placeholder="Filter by location…"
-                            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-                        >
-                    </div>
-
-                    <div class="sm:col-span-4">
-                        <button
-                            type="submit"
-                            class="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800"
-                        >
-                            Apply Filters
-                        </button>
                     </div>
                 </div>
-            </form>
+
+                <div class="md:col-span-2 flex items-end">
+                    <button
+                        type="submit"
+                        class="w-full rounded-full bg-coral py-3 px-6 text-sm font-semibold text-white shadow-md shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-lg"
+                    >
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
 
             @if(($search ?? '') !== '' || ($categorySlug ?? '') !== '' || ($minPrice ?? '') !== '' || ($maxPrice ?? '') !== '' || ($condition ?? '') !== '' || ($location ?? '') !== '')
-                <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                    <span class="text-gray-500">Active filters:</span>
+                <div class="flex flex-wrap items-center gap-2 border-t border-silver/30 pt-4">
+                    <span class="text-xs font-medium uppercase tracking-wide text-slate">Active:</span>
                     @if(($search ?? '') !== '')
-                        <span class="rounded-full bg-gray-100 px-2 py-1 text-xs">Search: "{{ $search }}"</span>
-                    @endif
-                    @if(($categorySlug ?? '') !== '')
-                        <span class="rounded-full bg-gray-100 px-2 py-1 text-xs">Category: {{ $categorySlug }}</span>
-                    @endif
-                    @if(($condition ?? '') !== '')
-                        <span class="rounded-full bg-gray-100 px-2 py-1 text-xs">Condition: {{ ucfirst($condition) }}</span>
-                    @endif
-                    @if(($minPrice ?? '') !== '' || ($maxPrice ?? '') !== '')
-                        <span class="rounded-full bg-gray-100 px-2 py-1 text-xs">
-                            Price: ${{ $minPrice ?? '0' }} - ${{ $maxPrice ?? '∞' }}
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky/10 px-3 py-1.5 text-xs font-medium text-sky">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            "{{ $search }}"
                         </span>
                     @endif
-                    @if(($location ?? '') !== '')
-                        <span class="rounded-full bg-gray-100 px-2 py-1 text-xs">Location: {{ $location }}</span>
+                    @if(($categorySlug ?? '') !== '')
+                        <span class="inline-flex items-center gap-1 rounded-full bg-lavender/10 px-3 py-1.5 text-xs font-medium text-lavender">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                            {{ $categorySlug }}
+                        </span>
                     @endif
-                    <a href="{{ route('home') }}" class="text-gray-600 underline hover:text-gray-900">Clear all</a>
+                    @if(($condition ?? '') !== '')
+                        <span class="inline-flex items-center gap-1 rounded-full bg-mint/10 px-3 py-1.5 text-xs font-medium text-mint">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            {{ ucfirst($condition) }}
+                        </span>
+                    @endif
+                    @if(($minPrice ?? '') !== '' || ($maxPrice ?? '') !== '')
+                        <span class="inline-flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            ${{ $minPrice ?? '0' }} - ${{ $maxPrice ?? '∞' }}
+                        </span>
+                    @endif
+                    <a href="{{ route('home') }}" class="ml-2 inline-flex items-center gap-1 rounded-full bg-rose/10 px-3 py-1.5 text-xs font-medium text-rose transition-colors hover:bg-rose/20">
+                        <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        Clear all
+                    </a>
                 </div>
             @endif
+        </form>
+    </section>
 
-            <div class="mt-6 flex items-center gap-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 p-4 text-white">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <!-- Swipe Mode Banner -->
+    <section class="mb-10">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-coral to-coral/80 p-8 shadow-lg shadow-coral/20">
+            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>
+            <div class="relative flex items-center gap-6">
+                <div class="hidden h-16 w-16 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm sm:flex">
+                    <svg class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
                 </div>
                 <div class="flex-1">
-                    <p class="font-semibold">Try Swipe Mode!</p>
-                    <p class="text-sm text-white/80">Swipe through items like a dating app</p>
+                    <h3 class="text-xl font-bold text-white">Try Swipe Mode!</h3>
+                    <p class="mt-1 text-white/80">Discover items by swiping left or right — just like a dating app!</p>
                 </div>
-                <a href="{{ route('swipe') }}" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-rose-600 hover:bg-white/90">
+                <a href="{{ route('swipe') }}" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-coral shadow-md transition-all duration-200 hover:scale-105 hover:shadow-lg">
                     Start Swiping
                 </a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Listings Header -->
-    <div class="mt-8 flex items-center justify-between">
-        <h2 class="text-lg font-semibold text-gray-900">Latest listings</h2>
-        <p class="text-sm text-gray-500">
-            @if(isset($products) && method_exists($products, 'total'))
-                {{ $products->total() }} items
-            @endif
-        </p>
-    </div>
+    <!-- Listings Section -->
+    <section>
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-semibold text-jet">Latest Listings</h2>
+                <p class="mt-1 text-sm text-slate">
+                    @if(isset($products) && method_exists($products, 'total'))
+                        {{ $products->total() }} items available
+                    @endif
+                </p>
+            </div>
+        </div>
 
-    <!-- Product Grid -->
-    <div class="mt-4">
+        <!-- Product Grid (4-column) -->
         @if(isset($products) && $products->count() > 0)
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach($products as $product)
                     <a href="{{ route('listing.show', $product->id) }}" class="group">
-                        <article class="overflow-hidden rounded-xl border bg-white transition hover:shadow-md">
-                            <!-- Image -->
-                            <div class="aspect-[4/3] w-full bg-gray-100">
+                        <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-silver/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-coral/30">
+                            <!-- Image Container (Square) -->
+                            <div class="relative aspect-square w-full overflow-hidden bg-zinc-100">
                                 @if($product->images && $product->images->count() > 0)
                                     <img 
                                         src="{{ asset('storage/' . $product->images->first()->image_path) }}" 
                                         alt="{{ $product->title }}"
-                                        class="h-full w-full object-cover"
+                                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                                     >
                                 @else
-                                    <div class="flex h-full w-full items-center justify-center text-xs text-gray-400">
-                                        No image
+                                    <div class="flex h-full w-full items-center justify-center">
+                                        <svg class="h-12 w-12 text-silver" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                @endif
+                                
+                                <!-- Overlay on hover -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-jet/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+                                
+                                <!-- Price Badge -->
+                                <div class="absolute right-3 top-3">
+                                    <span class="rounded-full bg-white/95 px-3 py-1.5 text-sm font-bold text-jet shadow-md backdrop-blur-sm">
+                                        ${{ number_format((float) $product->price, 2) }}
+                                    </span>
+                                </div>
+
+                                <!-- Favorite Button -->
+                                <button class="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-white hover:text-coral">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </button>
+
+                                <!-- Condition Badge -->
+                                @if($product->condition)
+                                    <div class="absolute bottom-3 left-3">
+                                        <span class="rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium capitalize text-jet shadow-sm backdrop-blur-sm">
+                                            {{ $product->condition }}
+                                        </span>
                                     </div>
                                 @endif
                             </div>
 
                             <div class="p-4">
-                                <div class="flex items-start justify-between gap-3">
-                                    <h3 class="font-semibold text-gray-900 group-hover:underline">
-                                        {{ $product->title }}
-                                    </h3>
-                                    <div class="shrink-0 rounded-full bg-gray-900 px-3 py-1 text-xs font-semibold text-white">
-                                        ${{ number_format((float) $product->price, 2) }}
-                                    </div>
-                                </div>
+                                <!-- Title -->
+                                <h3 class="font-semibold text-jet transition-colors group-hover:text-coral">
+                                    {{ Str::limit($product->title, 35) }}
+                                </h3>
 
-                                <p class="mt-2 line-clamp-2 text-sm text-gray-600">
-                                    {{ Str::limit($product->description ?? 'No description', 110) }}
+                                <!-- Description -->
+                                <p class="mt-1.5 line-clamp-2 text-sm text-slate">
+                                    {{ Str::limit($product->description ?? 'No description available', 70) }}
                                 </p>
 
-                                <div class="mt-3 flex flex-wrap gap-2 text-xs text-gray-500">
-                                    <span class="rounded-full bg-gray-100 px-2 py-1">
-                                        {{ $product->category?->name ?? 'No category' }}
-                                    </span>
-                                    <span class="rounded-full bg-gray-100 px-2 py-1">
-                                        Seller: {{ $product->user?->name ?? 'Unknown' }}
-                                    </span>
+                                <!-- Meta Info -->
+                                <div class="mt-4 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex h-7 w-7 items-center justify-center rounded-full bg-coral/10 text-xs font-medium text-coral">
+                                            {{ substr($product->user?->name ?? 'U', 0, 1) }}
+                                        </div>
+                                        <span class="text-xs text-slate">{{ Str::limit($product->user?->name ?? 'Unknown', 10) }}</span>
+                                    </div>
                                     @if($product->averageRating())
-                                        <span class="rounded-full bg-yellow-100 px-2 py-1 text-yellow-700">
-                                            ★ {{ $product->averageRating() }}
-                                        </span>
+                                        <div class="flex items-center gap-1">
+                                            <svg class="h-4 w-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                            </svg>
+                                            <span class="text-xs font-medium text-slate">{{ $product->averageRating() }}</span>
+                                        </div>
                                     @endif
-                                    @if($product->condition)
-                                        <span class="rounded-full bg-blue-50 px-2 py-1 capitalize text-blue-700">
-                                            {{ $product->condition }}
-                                        </span>
-                                    @endif
+                                </div>
+
+                                <!-- Tags -->
+                                <div class="mt-3 flex flex-wrap gap-1.5">
+                                    <span class="rounded-full bg-coral/10 px-2.5 py-1 text-xs font-medium text-coral">
+                                        {{ $product->category?->name ?? 'Uncategorized' }}
+                                    </span>
                                     @if($product->location)
-                                        <span class="rounded-full bg-green-50 px-2 py-1 text-green-700">
-                                            📍 {{ $product->location }}
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-slate/10 px-2.5 py-1 text-xs font-medium text-slate">
+                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                            </svg>
+                                            {{ Str::limit($product->location, 12) }}
                                         </span>
                                     @endif
                                 </div>
@@ -222,22 +310,30 @@
             </div>
 
             <!-- Pagination -->
-            <div class="mt-8">
+            <div class="mt-12 flex justify-center">
                 {{ $products->links() }}
             </div>
         @else
             <!-- Empty State -->
-            <div class="rounded-xl border bg-white p-8 text-center">
-                <h3 class="text-lg font-semibold">No listings found</h3>
-                <p class="mt-2 text-sm text-gray-600">
-                    Try changing your search terms or clearing filters.
+            <div class="rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-silver/30">
+                <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-zinc-50">
+                    <svg class="h-10 w-10 text-silver" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-jet">No listings found</h3>
+                <p class="mx-auto mt-2 max-w-md text-slate">
+                    We couldn't find any items matching your criteria. Try adjusting your filters or search terms.
                 </p>
-                <div class="mt-4">
-                    <a href="{{ route('home') }}" class="inline-flex rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800">
-                        Reset
+                <div class="mt-6 flex justify-center gap-3">
+                    <a href="{{ route('home') }}" class="rounded-full bg-coral px-6 py-3 text-sm font-semibold text-white shadow-md shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-lg">
+                        Clear Filters
+                    </a>
+                    <a href="{{ route('listing.create') }}" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50">
+                        Create Listing
                     </a>
                 </div>
             </div>
         @endif
-    </div>
+    </section>
 </div>
