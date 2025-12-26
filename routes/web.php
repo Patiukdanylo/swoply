@@ -11,6 +11,8 @@ use App\Livewire\CreateListing;
 use App\Livewire\ShowListing;
 use App\Livewire\EditListing;
 use App\Livewire\SwipeBrowser;
+use App\Livewire\Inbox;
+use App\Livewire\Conversation;
 use App\Livewire\Admin\AdminListings;
 use App\Livewire\Admin\AdminCategories;
 use App\Livewire\Admin\AdminUsers;
@@ -48,6 +50,8 @@ Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 */
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', UserDashboard::class)->name('dashboard');
+    Route::get('/inbox', Inbox::class)->name('inbox');
+    Route::get('/conversation/{user}/{listing?}', Conversation::class)->name('conversation');
 });
 
 Route::middleware(['auth'])->group(function () {
