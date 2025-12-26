@@ -215,6 +215,8 @@
                                         @if($product->averageRating())
                                             <span class="rounded-full bg-yellow-100 px-2 py-1 text-yellow-700">
                                                 ★ {{ $product->averageRating() }}
+                                            </span>
+                                        @endif
                                         @if($product->condition)
                                             <span class="rounded-full bg-blue-50 px-2 py-1 capitalize text-blue-700">
                                                 {{ $product->condition }}
