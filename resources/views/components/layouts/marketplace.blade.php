@@ -15,5 +15,8 @@
     </main>
 
     @include('marketplace.partials.footer')
+    
+    <!-- Toast Notifications -->
+    <x-toast />
 </body>
 </html>

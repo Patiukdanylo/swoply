@@ -162,6 +162,9 @@
 
         {{ $slot }}
 
+        <!-- Toast Notifications -->
+        <x-toast />
+
         @fluxScripts
     </body>
 </html>

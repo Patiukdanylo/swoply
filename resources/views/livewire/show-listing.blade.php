@@ -16,30 +16,79 @@
     @endif
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <!-- Images Section -->
-        <div>
+        <!-- Images Section with Alpine.js Lightbox -->
+        <div x-data="{ 
+            lightboxOpen: false, 
+            currentImage: 0,
+            images: {{ $listing->images->pluck('image_path')->map(fn($p) => asset('storage/' . $p))->toJson() }},
+            openLightbox(index) { this.currentImage = index; this.lightboxOpen = true; },
+            next() { this.currentImage = (this.currentImage + 1) % this.images.length; },
+            prev() { this.currentImage = (this.currentImage - 1 + this.images.length) % this.images.length; }
+        }" @keydown.escape.window="lightboxOpen = false" @keydown.arrow-right.window="if(lightboxOpen) next()" @keydown.arrow-left.window="if(lightboxOpen) prev()">
             @if($listing->images->count() > 0)
                 <div class="space-y-4">
-                    <div class="aspect-square overflow-hidden rounded-xl bg-gray-100">
+                    <div class="aspect-square cursor-zoom-in overflow-hidden rounded-xl bg-gray-100" @click="openLightbox(0)">
                         <img 
                             src="{{ asset('storage/' . $listing->images->first()->image_path) }}" 
                             alt="{{ $listing->title }}"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full object-cover transition duration-300 hover:scale-105"
                         >
                     </div>
                     @if($listing->images->count() > 1)
                         <div class="grid grid-cols-4 gap-2">
-                            @foreach($listing->images as $image)
-                                <div class="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                            @foreach($listing->images as $index => $image)
+                                <div class="aspect-square cursor-zoom-in overflow-hidden rounded-lg bg-gray-100" @click="openLightbox({{ $index }})">
                                     <img 
                                         src="{{ asset('storage/' . $image->image_path) }}" 
                                         alt="{{ $listing->title }}"
-                                        class="h-full w-full object-cover"
+                                        class="h-full w-full object-cover transition duration-300 hover:scale-105"
                                     >
                                 </div>
                             @endforeach
                         </div>
                     @endif
+                </div>
+
+                <!-- Lightbox Modal -->
+                <div x-show="lightboxOpen" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0"
+                     x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0"
+                     class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+                     @click.self="lightboxOpen = false"
+                     style="display: none;">
+                    
+                    <!-- Close button -->
+                    <button @click="lightboxOpen = false" class="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+
+                    <!-- Previous button -->
+                    <button @click="prev()" x-show="images.length > 1" class="absolute left-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+
+                    <!-- Image -->
+                    <img :src="images[currentImage]" class="max-h-[85vh] max-w-[85vw] rounded-lg object-contain">
+
+                    <!-- Next button -->
+                    <button @click="next()" x-show="images.length > 1" class="absolute right-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                    <!-- Image counter -->
+                    <div x-show="images.length > 1" class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-2 text-sm text-white">
+                        <span x-text="currentImage + 1"></span> / <span x-text="images.length"></span>
+                    </div>
                 </div>
             @else
                 <div class="flex aspect-square items-center justify-center rounded-xl bg-gray-100">
@@ -51,7 +100,7 @@
                     </div>
                 </div>
             @endif
-        </div>
+        </div> <!-- End of Alpine x-data -->
 
         <!-- Details Section -->
         <div>
