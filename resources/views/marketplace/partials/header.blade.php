@@ -1,11 +1,17 @@
 <header class="sticky top-0 z-50 bg-white shadow-sm">
     <!-- Top Tier: Logo & Search -->
     <div class="border-b border-silver/30">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
-            <!-- Logo -->
-            <!-- Search Bar -->
-            <div class="hidden flex-1 max-w-xl md:block">
-                <form method="GET" action="{{ route('home') }}" class="relative">
+        <div class="mx-auto grid max-w-7xl grid-cols-3 items-center gap-4 px-6 py-4">
+            <!-- Logo (left) -->
+            <div class="flex items-center">
+                <a href="{{ route('home') }}" class=" font-bold text-jet">
+                    <x-app-logo />
+                </a>
+            </div>
+            
+            <!-- Search Bar (center) -->
+            <div class="hidden justify-center md:flex">
+                <form method="GET" action="{{ route('home') }}" class="relative w-full max-w-xl">
                     <input
                         name="q"
                         value="{{ request('q') }}"
@@ -19,8 +25,8 @@
                 </form>
             </div>
 
-            <!-- User Actions -->
-            <div class="flex items-center gap-3">
+            <!-- User Actions (right) -->
+            <div class="flex items-center justify-end gap-3">
                 @auth
                     <a href="{{ route('inbox') }}" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 text-slate ring-1 ring-silver/50 transition-all duration-200 hover:bg-coral/10 hover:text-coral hover:ring-coral/30">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
