@@ -83,7 +83,9 @@ class ShowListing extends Component
 
     public function render()
     {
+        $layout = Auth::check() ? 'components.layouts.app' : 'components.layouts.marketplace';
+        
         return view('livewire.show-listing')
-            ->layout('components.layouts.marketplace', ['title' => $this->listing->title]);
+            ->layout($layout, ['title' => $this->listing->title]);
     }
 }

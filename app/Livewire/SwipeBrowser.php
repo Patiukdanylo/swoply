@@ -21,22 +21,30 @@ class SwipeBrowser extends Component
     {
         $user = Auth::user();
 
-        $swipedIds = Swipe::where('user_id', $user->id)->pluck('product_id');
-
-        $this->currentListing = Product::query()
+        $query = Product::query()
             ->with(['user', 'category', 'images'])
-            ->where('status', 'active')
-            ->where('user_id', '!=', $user->id)
-            ->whereNotIn('id', $swipedIds)
-            ->inRandomOrder()
-            ->first();
+            ->where('status', 'active');
 
+        if ($user) {
+            // For logged-in users, exclude their own listings and already swiped
+            $swipedIds = Swipe::where('user_id', $user->id)->pluck('product_id');
+            $query->where('user_id', '!=', $user->id)
+                  ->whereNotIn('id', $swipedIds);
+        }
+
+        $this->currentListing = $query->inRandomOrder()->first();
         $this->noMoreItems = is_null($this->currentListing);
     }
 
     public function swipe(string $direction): void
     {
         if (!$this->currentListing) {
+            return;
+        }
+
+        // Redirect guests to login
+        if (!Auth::check()) {
+            $this->redirect(route('login'), navigate: true);
             return;
         }
 
@@ -71,7 +79,9 @@ class SwipeBrowser extends Component
 
     public function render()
     {
+        $layout = Auth::check() ? 'components.layouts.app' : 'components.layouts.marketplace';
+        
         return view('livewire.swipe-browser')
-            ->layout('components.layouts.marketplace', ['title' => 'Swipe Mode']);
+            ->layout($layout, ['title' => 'Swipe Mode']);
     }
 }
