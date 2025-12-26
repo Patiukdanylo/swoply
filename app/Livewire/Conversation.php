@@ -14,13 +14,10 @@ class Conversation extends Component
     public ?Product $listing = null;
     public string $newMessage = '';
 
-    public function mount(User $user, ?int $listing = null): void
+    public function mount(User $user, ?Product $listing = null): void
     {
         $this->otherUser = $user;
-        
-        if ($listing) {
-            $this->listing = Product::find($listing);
-        }
+        $this->listing = $listing;
 
         // Mark messages as read
         $this->markAsRead();
