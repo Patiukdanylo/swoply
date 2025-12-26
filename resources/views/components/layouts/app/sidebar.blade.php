@@ -20,19 +20,20 @@
                     <flux:navlist.item icon="shopping-bag" :href="route('home')" wire:navigate>{{ __('Browse Listings') }}</flux:navlist.item>
                     <flux:navlist.item icon="plus-circle" :href="route('listing.create')" :current="request()->routeIs('listing.create')" wire:navigate>{{ __('Sell Item') }}</flux:navlist.item>
                 </flux:navlist.group>
+
+                @if(auth()->user()->isAdmin())
+                <flux:navlist.group :heading="__('Admin')" class="grid">
+                    <flux:navlist.item icon="chart-bar" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>{{ __('Admin Dashboard') }}</flux:navlist.item>
+                    <flux:navlist.item icon="rectangle-stack" :href="route('admin.listings')" :current="request()->routeIs('admin.listings')" wire:navigate>{{ __('Manage Listings') }}</flux:navlist.item>
+                    <flux:navlist.item icon="tag" :href="route('admin.categories')" :current="request()->routeIs('admin.categories')" wire:navigate>{{ __('Manage Categories') }}</flux:navlist.item>
+                    <flux:navlist.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>{{ __('Manage Users') }}</flux:navlist.item>
+                </flux:navlist.group>
+                @endif
             </flux:navlist>
 
             <flux:spacer />
 
-            <flux:navlist variant="outline">
-                <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                {{ __('Repository') }}
-                </flux:navlist.item>
-
-                <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
-                </flux:navlist.item>
-            </flux:navlist>
+          
 
             <!-- Desktop User Menu -->
             <flux:dropdown class="hidden lg:block" position="bottom" align="start">

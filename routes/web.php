@@ -11,6 +11,9 @@ use App\Livewire\CreateListing;
 use App\Livewire\ShowListing;
 use App\Livewire\EditListing;
 use App\Livewire\SwipeBrowser;
+use App\Livewire\Admin\AdminListings;
+use App\Livewire\Admin\AdminCategories;
+use App\Livewire\Admin\AdminUsers;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\MarketplaceController;
@@ -73,6 +76,9 @@ Route::middleware(['auth'])->group(function () {
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
+    Route::get('/listings', AdminListings::class)->name('listings');
+    Route::get('/categories', AdminCategories::class)->name('categories');
+    Route::get('/users', AdminUsers::class)->name('users');
 });
 
 require __DIR__.'/auth.php';
