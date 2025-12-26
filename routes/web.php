@@ -10,6 +10,12 @@ use App\Livewire\ListingsIndex;
 use App\Livewire\CreateListing;
 use App\Livewire\ShowListing;
 use App\Livewire\EditListing;
+use App\Livewire\SwipeBrowser;
+use App\Livewire\Inbox;
+use App\Livewire\Conversation;
+use App\Livewire\Admin\AdminListings;
+use App\Livewire\Admin\AdminCategories;
+use App\Livewire\Admin\AdminUsers;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\MarketplaceController;
@@ -28,6 +34,7 @@ Route::name('public.')->group(function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/listing/create', CreateListing::class)->name('listing.create');
     Route::get('/listing/{listing}/edit', EditListing::class)->name('listing.edit');
+    Route::get('/swipe', SwipeBrowser::class)->name('swipe');
 });
 
 // Public listing detail page
@@ -43,6 +50,8 @@ Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 */
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', UserDashboard::class)->name('dashboard');
+    Route::get('/inbox', Inbox::class)->name('inbox');
+    Route::get('/conversation/{user}/{listing?}', Conversation::class)->name('conversation');
 });
 
 Route::middleware(['auth'])->group(function () {
@@ -71,6 +80,9 @@ Route::middleware(['auth'])->group(function () {
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
+    Route::get('/listings', AdminListings::class)->name('listings');
+    Route::get('/categories', AdminCategories::class)->name('categories');
+    Route::get('/users', AdminUsers::class)->name('users');
 });
 
 require __DIR__.'/auth.php';

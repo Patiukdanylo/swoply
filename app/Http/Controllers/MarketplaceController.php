@@ -8,9 +8,12 @@ class MarketplaceController extends Controller
 {
     public function index()
     {
-        // later this will fetch products from DB
         $search = request()->string('q')->toString();
         $categorySlug = request()->string('category')->toString();
+        $minPrice = request()->input('min_price');
+        $maxPrice = request()->input('max_price');
+        $condition = request()->string('condition')->toString();
+        $location = request()->string('location')->toString();
 
         $categories = Category::query()
             ->orderBy('name')
@@ -30,6 +33,18 @@ class MarketplaceController extends Controller
                     $q->where('slug', $categorySlug);
                 });
             })
+            ->when($minPrice !== null && $minPrice !== '', function ($query) use ($minPrice) {
+                $query->where('price', '>=', (float) $minPrice);
+            })
+            ->when($maxPrice !== null && $maxPrice !== '', function ($query) use ($maxPrice) {
+                $query->where('price', '<=', (float) $maxPrice);
+            })
+            ->when($condition !== '', function ($query) use ($condition) {
+                $query->where('condition', $condition);
+            })
+            ->when($location !== '', function ($query) use ($location) {
+                $query->where('location', 'like', "%{$location}%");
+            })
             ->latest();
 
         $products = $productsQuery->paginate(12)->withQueryString();
@@ -39,6 +54,10 @@ class MarketplaceController extends Controller
             'products' => $products,
             'search' => $search,
             'categorySlug' => $categorySlug,
+            'minPrice' => $minPrice,
+            'maxPrice' => $maxPrice,
+            'condition' => $condition,
+            'location' => $location,
         ]);
     }
 
