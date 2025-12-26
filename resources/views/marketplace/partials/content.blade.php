@@ -1,5 +1,6 @@
 <div class="mx-auto max-w-7xl px-6 py-10">
-    <!-- Hero Section with Logo -->
+    @guest
+    <!-- Hero Section with Logo (only for guests) -->
     <section class="mb-16 flex flex-col items-center justify-center py-16 text-center">
         <a href="{{ route('home') }}" class="mb-8 transition-transform duration-300 hover:scale-105">
             <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-24 w-auto">
@@ -11,14 +12,15 @@
             Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="{{ route('listing.create') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
-                Start Selling
+            <a href="{{ route('register') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
+                Get Started
             </a>
             <a href="#listings" class="rounded-full bg-white px-8 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50 hover:shadow-md">
                 Browse Items
             </a>
         </div>
     </section>
+    @endguest
 
     <!-- Popular Categories Section (3-column) -->
     <section class="mb-12">
@@ -26,11 +28,15 @@
             <h2 class="text-xl font-semibold text-jet">Popular Categories</h2>
             <a href="{{ route('home') }}" class="text-sm font-medium text-coral transition-colors hover:text-coral/80">View all</a>
         </div>
+        @php
+            $categoryColors = ['coral', 'mint', 'lavender', 'gold', 'rose', 'sky'];
+        @endphp
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach(($categories ?? [])->take(6) as $category)
+            @foreach(($categories ?? [])->take(6) as $index => $category)
+                @php $color = $categoryColors[$index % count($categoryColors)]; @endphp
                 <a href="{{ route('home', ['category' => $category->slug]) }}" 
-                   class="group relative flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-silver/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-coral/30">
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-coral/20 to-coral/5 text-coral transition-transform duration-300 group-hover:scale-110">
+                   class="group relative flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-silver/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-{{ $color }}/30">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-{{ $color }}/20 to-{{ $color }}/5 text-{{ $color }} transition-transform duration-300 group-hover:scale-110">
                         <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                         </svg>
@@ -39,7 +45,7 @@
                         <span class="font-medium text-jet">{{ $category->name }}</span>
                         <p class="mt-0.5 text-sm text-slate">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
                     </div>
-                    <svg class="h-5 w-5 text-silver transition-all duration-300 group-hover:translate-x-1 group-hover:text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-5 w-5 text-silver transition-all duration-300 group-hover:translate-x-1 group-hover:text-{{ $color }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                     </svg>
                 </a>
@@ -138,30 +144,30 @@
                 <div class="flex flex-wrap items-center gap-2 border-t border-silver/30 pt-4">
                     <span class="text-xs font-medium uppercase tracking-wide text-slate">Active:</span>
                     @if(($search ?? '') !== '')
-                        <span class="inline-flex items-center gap-1 rounded-full bg-coral/10 px-3 py-1.5 text-xs font-medium text-coral">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky/10 px-3 py-1.5 text-xs font-medium text-sky">
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             "{{ $search }}"
                         </span>
                     @endif
                     @if(($categorySlug ?? '') !== '')
-                        <span class="inline-flex items-center gap-1 rounded-full bg-jet/10 px-3 py-1.5 text-xs font-medium text-jet">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-lavender/10 px-3 py-1.5 text-xs font-medium text-lavender">
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                             {{ $categorySlug }}
                         </span>
                     @endif
                     @if(($condition ?? '') !== '')
-                        <span class="inline-flex items-center gap-1 rounded-full bg-slate/10 px-3 py-1.5 text-xs font-medium text-slate">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-mint/10 px-3 py-1.5 text-xs font-medium text-mint">
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             {{ ucfirst($condition) }}
                         </span>
                     @endif
                     @if(($minPrice ?? '') !== '' || ($maxPrice ?? '') !== '')
-                        <span class="inline-flex items-center gap-1 rounded-full bg-coral/10 px-3 py-1.5 text-xs font-medium text-coral">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold">
                             <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             ${{ $minPrice ?? '0' }} - ${{ $maxPrice ?? '∞' }}
                         </span>
                     @endif
-                    <a href="{{ route('home') }}" class="ml-2 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-slate transition-colors hover:bg-zinc-100 hover:text-jet">
+                    <a href="{{ route('home') }}" class="ml-2 inline-flex items-center gap-1 rounded-full bg-rose/10 px-3 py-1.5 text-xs font-medium text-rose transition-colors hover:bg-rose/20">
                         <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                         Clear all
                     </a>

@@ -48,6 +48,12 @@
                         Get Started
                     </a>
                 @endauth
+                <!-- <a href="{{ route('home') }}" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') && !request('category') ? 'bg-jet text-white shadow-md' : 'text-slate hover:bg-white hover:text-jet hover:shadow-sm' }}">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Home
+                </a> -->
             </div>
         </div>
     </div>
@@ -56,12 +62,6 @@
     <div class="bg-zinc-50/50">
         <div class="mx-auto max-w-7xl px-6">
             <nav class="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') && !request('category') ? 'bg-jet text-white shadow-md' : 'text-slate hover:bg-white hover:text-jet hover:shadow-sm' }}">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                    </svg>
-                    Home
-                </a>
                 @auth
                     <a href="{{ route('swipe') }}" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 {{ request()->routeIs('swipe') ? 'bg-coral text-white shadow-md shadow-coral/30' : 'text-slate hover:bg-coral/10 hover:text-coral' }}">
                         <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
