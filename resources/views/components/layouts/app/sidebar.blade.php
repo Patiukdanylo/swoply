@@ -31,7 +31,7 @@
 
                 <flux:navlist.group :heading="__('Marketplace')" class="grid">
                     <flux:navlist.item icon="shopping-bag" :href="route('home')" :current="request()->routeIs('home') || request()->routeIs('public.home')" wire:navigate>{{ __('Browse Listings') }}</flux:navlist.item>
-                    <flux:navlist.item icon="heart" :href="route('swipe')" :current="request()->routeIs('swipe')" wire:navigate>{{ __('Swipe Mode') }}</flux:navlist.item>
+                    <flux:navlist.item icon="squares-2x2" :href="route('swipe')" :current="request()->routeIs('swipe')" wire:navigate>{{ __('Swiply') }}</flux:navlist.item>
                     <flux:navlist.item icon="plus-circle" :href="route('listing.create')" :current="request()->routeIs('listing.create')" wire:navigate>{{ __('Sell Item') }}</flux:navlist.item>
                 </flux:navlist.group>
 
