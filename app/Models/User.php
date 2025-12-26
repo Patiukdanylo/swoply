@@ -86,4 +86,20 @@ class User extends Authenticatable
     {
         return $this->hasMany(Message::class, 'receiver_id');
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function receivedReviews()
+    {
+        return $this->hasManyThrough(Review::class, Product::class);
+    }
+
+    public function averageRating(): ?float
+    {
+        $avg = $this->receivedReviews()->avg('rating');
+        return $avg ? round($avg, 1) : null;
+    }
 }

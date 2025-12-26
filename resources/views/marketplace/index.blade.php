@@ -209,6 +209,12 @@
                                         <span class="rounded-full bg-gray-100 px-2 py-1">
                                             {{ $product->category?->name ?? 'No category' }}
                                         </span>
+                                        <span class="rounded-full bg-gray-100 px-2 py-1">
+                                            Seller: {{ $product->user?->name ?? 'Unknown' }}
+                                        </span>
+                                        @if($product->averageRating())
+                                            <span class="rounded-full bg-yellow-100 px-2 py-1 text-yellow-700">
+                                                ★ {{ $product->averageRating() }}
                                         @if($product->condition)
                                             <span class="rounded-full bg-blue-50 px-2 py-1 capitalize text-blue-700">
                                                 {{ $product->condition }}
