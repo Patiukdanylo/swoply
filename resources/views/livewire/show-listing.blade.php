@@ -122,14 +122,32 @@
                     @if(Auth::id() === $listing->user_id)
                         <a 
                             href="{{ route('listing.edit', $listing->id) }}" 
-                            class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                            class="block w-full rounded-xl bg-jet px-4 py-3 text-center font-semibold text-white transition hover:bg-jet/90"
                         >
                             Edit Listing
                         </a>
                     @else
+                        @if($listing->status === 'active')
+                            <a 
+                                href="{{ route('checkout', $listing->id) }}"
+                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-coral to-rose px-4 py-3 font-semibold text-white shadow-lg shadow-coral/30 transition hover:shadow-xl"
+                            >
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                                Buy Now
+                            </a>
+                        @else
+                            <div class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate/20 px-4 py-3 font-semibold text-slate">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                </svg>
+                                Item Sold
+                            </div>
+                        @endif
                         <a 
                             href="{{ route('conversation', ['user' => $listing->user_id, 'listing' => $listing->id]) }}"
-                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-3 font-semibold text-white transition hover:bg-gray-800"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-jet px-4 py-3 font-semibold text-white transition hover:bg-jet/90"
                         >
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"></path>
@@ -140,9 +158,9 @@
                 @else
                     <a 
                         href="{{ route('login') }}" 
-                        class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                        class="block w-full rounded-xl bg-gradient-to-r from-coral to-rose px-4 py-3 text-center font-semibold text-white shadow-lg shadow-coral/30 transition hover:shadow-xl"
                     >
-                        Login to Contact Seller
+                        Login to Buy
                     </a>
                 @endauth
             </div>

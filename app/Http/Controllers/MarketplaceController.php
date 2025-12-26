@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\Order;
 
 class MarketplaceController extends Controller
 {
@@ -15,14 +16,23 @@ class MarketplaceController extends Controller
         $condition = request()->string('condition')->toString();
         $location = request()->string('location')->toString();
 
+        // Get IDs of products with active orders (pending, approved, shipped)
+        $reservedProductIds = Order::whereIn('status', ['pending', 'approved', 'shipped'])
+            ->pluck('product_id')
+            ->toArray();
+
         $categories = Category::query()
-            ->withCount('products')
+            ->withCount(['products' => function($query) use ($reservedProductIds) {
+                $query->where('status', 'active')
+                      ->whereNotIn('id', $reservedProductIds);
+            }])
             ->orderBy('name')
             ->get(['id', 'name', 'slug']);
 
         $productsQuery = Product::query()
             ->with(['user', 'category', 'images'])
             ->where('status', 'active')
+            ->whereNotIn('id', $reservedProductIds)
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', "%{$search}%")

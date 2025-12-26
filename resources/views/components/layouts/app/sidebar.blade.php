@@ -35,6 +35,23 @@
                     <flux:navlist.item icon="plus-circle" :href="route('listing.create')" :current="request()->routeIs('listing.create')" wire:navigate>{{ __('Sell Item') }}</flux:navlist.item>
                 </flux:navlist.group>
 
+                <flux:navlist.group :heading="__('Orders')" class="grid">
+                    <flux:navlist.item icon="shopping-cart" :href="route('orders.my')" :current="request()->routeIs('orders.my')" wire:navigate>{{ __('My Purchases') }}</flux:navlist.item>
+                    <flux:navlist.item icon="clipboard-document-list" :href="route('orders.selling')" :current="request()->routeIs('orders.selling')" wire:navigate>
+                        <span class="flex items-center gap-2">
+                            {{ __('Selling Orders') }}
+                            @php
+                                $pendingOrdersCount = \App\Models\Order::where('seller_id', auth()->id())->where('status', 'pending')->count();
+                            @endphp
+                            @if($pendingOrdersCount > 0)
+                                <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-white">
+                                    {{ $pendingOrdersCount > 9 ? '9+' : $pendingOrdersCount }}
+                                </span>
+                            @endif
+                        </span>
+                    </flux:navlist.item>
+                </flux:navlist.group>
+
                 @if(auth()->user()->isAdmin())
                 <flux:navlist.group :heading="__('Admin')" class="grid">
                     <flux:navlist.item icon="chart-bar" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>{{ __('Admin Dashboard') }}</flux:navlist.item>

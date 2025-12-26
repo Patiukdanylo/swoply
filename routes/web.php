@@ -13,6 +13,9 @@ use App\Livewire\EditListing;
 use App\Livewire\SwipeBrowser;
 use App\Livewire\Inbox;
 use App\Livewire\Conversation;
+use App\Livewire\Checkout;
+use App\Livewire\MyOrders;
+use App\Livewire\SellerOrders;
 use App\Livewire\Admin\AdminListings;
 use App\Livewire\Admin\AdminCategories;
 use App\Livewire\Admin\AdminUsers;
@@ -52,6 +55,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', UserDashboard::class)->name('dashboard');
     Route::get('/inbox', Inbox::class)->name('inbox');
     Route::get('/conversation/{user}/{listing?}', Conversation::class)->name('conversation');
+    
+    // Orders
+    Route::get('/checkout/{product}', Checkout::class)->name('checkout');
+    Route::get('/orders', MyOrders::class)->name('orders.my');
+    Route::get('/orders/selling', SellerOrders::class)->name('orders.selling');
 });
 
 Route::middleware(['auth'])->group(function () {
