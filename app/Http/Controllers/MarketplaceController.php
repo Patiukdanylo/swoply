@@ -16,6 +16,7 @@ class MarketplaceController extends Controller
         $location = request()->string('location')->toString();
 
         $categories = Category::query()
+            ->withCount('products')
             ->orderBy('name')
             ->get(['id', 'name', 'slug']);
 

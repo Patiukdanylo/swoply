@@ -1,4 +1,25 @@
 <div class="mx-auto max-w-7xl px-6 py-10">
+    <!-- Hero Section with Logo -->
+    <section class="mb-16 flex flex-col items-center justify-center py-16 text-center">
+        <a href="{{ route('home') }}" class="mb-8 transition-transform duration-300 hover:scale-105">
+            <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-24 w-auto">
+        </a>
+        <h1 class="text-4xl font-bold text-jet sm:text-5xl">
+            The Best Marketplace
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg text-slate">
+            Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="{{ route('listing.create') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
+                Start Selling
+            </a>
+            <a href="#listings" class="rounded-full bg-white px-8 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50 hover:shadow-md">
+                Browse Items
+            </a>
+        </div>
+    </section>
+
     <!-- Popular Categories Section (3-column) -->
     <section class="mb-12">
         <div class="mb-6 flex items-center justify-between">
@@ -16,7 +37,7 @@
                     </div>
                     <div class="flex-1">
                         <span class="font-medium text-jet">{{ $category->name }}</span>
-                        <p class="mt-0.5 text-sm text-slate">{{ $category->products_count ?? rand(10, 50) }} items</p>
+                        <p class="mt-0.5 text-sm text-slate">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
                     </div>
                     <svg class="h-5 w-5 text-silver transition-all duration-300 group-hover:translate-x-1 group-hover:text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>

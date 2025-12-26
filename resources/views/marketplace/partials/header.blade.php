@@ -3,15 +3,6 @@
     <div class="border-b border-silver/30">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
             <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 transition-transform duration-200 hover:scale-105">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-coral shadow-md shadow-coral/30">
-                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                    </svg>
-                </div>
-                <span class="text-xl font-bold text-jet">Marketplace</span>
-            </a>
-
             <!-- Search Bar -->
             <div class="hidden flex-1 max-w-xl md:block">
                 <form method="GET" action="{{ route('home') }}" class="relative">

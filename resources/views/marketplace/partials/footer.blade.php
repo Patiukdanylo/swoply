@@ -3,13 +3,8 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
             <!-- Brand -->
             <div class="md:col-span-2">
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-coral shadow-md shadow-coral/30">
-                        <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <span class="text-xl font-bold text-jet">Marketplace</span>
+                <a href="{{ route('home') }}" class="inline-block transition-transform duration-200 hover:scale-105">
+                    <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-10 w-auto">
                 </a>
                 <p class="mt-4 max-w-md text-sm text-slate">
                     Your go-to platform for buying and selling items in your community. Discover amazing deals or list your items in seconds.
