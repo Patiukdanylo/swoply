@@ -6,6 +6,7 @@ use Livewire\Component;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Swipe;
+use App\Models\Order;
 use Illuminate\Support\Facades\Auth;
 
 class SwipeBrowser extends Component
@@ -47,9 +48,15 @@ class SwipeBrowser extends Component
     {
         $user = Auth::user();
 
+        // Get IDs of products with active orders (pending, approved, shipped)
+        $reservedProductIds = Order::whereIn('status', ['pending', 'approved', 'shipped'])
+            ->pluck('product_id')
+            ->toArray();
+
         $query = Product::query()
             ->with(['user', 'category', 'images'])
-            ->where('status', 'active');
+            ->where('status', 'active')
+            ->whereNotIn('id', $reservedProductIds);
 
         // Apply filters
         if ($this->selectedCategory !== '') {
