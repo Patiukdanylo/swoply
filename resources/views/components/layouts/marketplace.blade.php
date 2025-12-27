@@ -6,6 +6,7 @@
     <title>{{ $title ?? 'Marketplace' }} - Swipe Marketplace</title>
     @vite('resources/css/app.css')
     @vite('resources/js/app.js')
+    @vite('resources/js/floating-icons.js')
 </head>
 <body class="min-h-screen bg-white">
     @include('marketplace.partials.header')
