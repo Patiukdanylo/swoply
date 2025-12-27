@@ -3,7 +3,7 @@
     <!-- Hero Section with Logo (only for guests) -->
     <section class="mb-16 flex flex-col items-center justify-center py-16 text-center">
         <a href="{{ route('home') }}" class="mb-8 transition-transform duration-300 hover:scale-105">
-            <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-24 w-auto">
+            <img src="{{ asset('images/1.svg') }}" alt="Logo" class="h-24 w-auto">
         </a>
         <p class="mt-4 max-w-2xl text-lg text-slate">
             Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
