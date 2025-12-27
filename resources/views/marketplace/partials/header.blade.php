@@ -1,66 +1,72 @@
-<header class="sticky top-0 z-50 bg-white shadow-sm">
-    <!-- Top Tier: Logo & Search -->
-    <div class="border-b border-silver/30">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
-            <!-- Logo -->
-            <!-- Search Bar -->
-            <div class="hidden flex-1 max-w-xl md:block">
-                <form method="GET" action="{{ route('home') }}" class="relative">
-                    <input
-                        name="q"
-                        value="{{ request('q') }}"
-                        type="text"
-                        placeholder="Search for anything..."
-                        class="w-full rounded-full border-0 bg-zinc-50 py-3 pl-12 pr-4 text-sm text-jet placeholder-slate/60 ring-1 ring-silver/50 transition-all duration-200 focus:bg-white focus:ring-2 focus:ring-coral focus:outline-none"
-                    >
-                    <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                </form>
-            </div>
-
-            <!-- User Actions -->
-            <div class="flex items-center gap-3">
-                @auth
-                    <a href="{{ route('inbox') }}" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 text-slate ring-1 ring-silver/50 transition-all duration-200 hover:bg-coral/10 hover:text-coral hover:ring-coral/30">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+<header class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="w-full">
+        <nav class="grid grid-cols-3 gap-0">
+            @auth
+                <a href="{{ route('inbox') }}" class="group relative flex items-center justify-center border-r border-silver/30 py-3 transition-all duration-200 hover:bg-coral/5">
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="relative">
+                            <svg class="h-6 w-6 text-slate transition-colors group-hover:text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            @php
+                                $unreadCount = \App\Models\Message::where('receiver_id', auth()->id())->whereNull('read_at')->count();
+                            @endphp
+                            @if($unreadCount > 0)
+                                <span class="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1.5 text-xs font-bold text-white shadow-md">
+                                    {{ $unreadCount > 9 ? '9+' : $unreadCount }}
+                                </span>
+                            @endif
+                        </div>
+                        <span class="text-sm font-medium text-slate transition-colors group-hover:text-coral">Inbox</span>
+                    </div>
+                </a>
+                <a href="{{ route('home') }}" class="group flex items-center justify-center border-r border-silver/30 py-1 transition-all duration-200 {{ request()->routeIs('home') && !request('category') ? 'bg-coral text-white' : 'hover:bg-jet/5' }}">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="h-6 w-6 transition-colors {{ request()->routeIs('home') && !request('category') ? 'text-white' : 'text-slate group-hover:text-jet' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
-                        @php
-                            $unreadCount = \App\Models\Message::where('receiver_id', auth()->id())->whereNull('read_at')->count();
-                        @endphp
-                        @if($unreadCount > 0)
-                            <span class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1.5 text-xs font-bold text-white shadow-md">
-                                {{ $unreadCount > 9 ? '9+' : $unreadCount }}
-                            </span>
-                        @endif
-                    </a>
-                    <a href="{{ route('dashboard') }}" class="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 text-slate ring-1 ring-silver/50 transition-all duration-200 hover:bg-coral/10 hover:text-coral hover:ring-coral/30">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <span class="text-sm font-medium transition-colors {{ request()->routeIs('home') && !request('category') ? 'text-white' : 'text-slate group-hover:text-jet' }}">Home</span>
+                    </div>
+                </a>
+                <a href="{{ route('dashboard') }}" class="group flex items-center justify-center py-1 transition-all duration-200 hover:bg-jet/5">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="h-6 w-6 text-slate transition-colors group-hover:text-jet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                         </svg>
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="rounded-full px-5 py-2.5 text-sm font-medium text-jet transition-all duration-200 hover:bg-zinc-50">
-                        Sign in
-                    </a>
-                    <a href="{{ route('register') }}" class="rounded-full bg-coral px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-lg">
-                        Get Started
-                    </a>
-                @endauth
-                <!-- <a href="{{ route('home') }}" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') && !request('category') ? 'bg-jet text-white shadow-md' : 'text-slate hover:bg-white hover:text-jet hover:shadow-sm' }}">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                    </svg>
-                    Home
-                </a> -->
-            </div>
-        </div>
+                        <span class="text-sm font-medium text-slate transition-colors group-hover:text-jet">Dashboard</span>
+                    </div>
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="group flex items-center justify-center border-r border-silver/30 py-1 transition-all duration-200 hover:bg-lime/10">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="h-6 w-6 text-slate transition-colors group-hover:text-jet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                        </svg>
+                        <span class="text-sm font-medium text-slate transition-colors group-hover:text-jet">Sign In</span>
+                    </div>
+                </a>
+                <a href="{{ route('home') }}" class="group flex items-center justify-center border-r border-silver/30 py-3 transition-all duration-200 {{ request()->routeIs('home') && !request('category') ? 'bg-coral text-white' : 'hover:bg-jet/5' }}">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="h-6 w-6 transition-colors {{ request()->routeIs('home') && !request('category') ? 'text-white' : 'text-slate group-hover:text-jet' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="text-sm font-medium transition-colors {{ request()->routeIs('home') && !request('category') ? 'text-white' : 'text-slate group-hover:text-jet' }}">Home</span>
+                    </div>
+                </a>
+                <a href="{{ route('register') }}" class="group flex items-center justify-center py-3 transition-all duration-200 hover:bg-coral/10">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="h-6 w-6 text-coral transition-colors group-hover:text-coral/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-coral transition-colors group-hover:text-coral/80">Get Started</span>
+                    </div>
+                </a>
+            @endauth
+        </nav>
     </div>
 
-    <!-- Bottom Tier: Navigation Menu -->
-    <div class="bg-zinc-50/50">
-        <div class="mx-auto max-w-7xl px-6">
+    <!-- Bottom Tier: Navigation Menu
+        <div class="">
             <nav class="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
                 @auth
                     <a href="{{ route('swipe') }}" class="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 {{ request()->routeIs('swipe') ? 'bg-coral text-white shadow-md shadow-coral/30' : 'text-slate hover:bg-coral/10 hover:text-coral' }}">
@@ -97,6 +103,5 @@
                     @endauth
                 </div>
             </nav>
-        </div>
-    </div>
+        </div> -->
 </header>
