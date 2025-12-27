@@ -8,13 +8,24 @@
         <p class="mt-4 max-w-2xl text-lg text-slate">
             Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
         </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="{{ route('register') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
-                Get Started
-            </a>
-            <a href="#listings" class="rounded-full bg-white px-8 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50 hover:shadow-md">
-                Browse Items
-            </a>
+    
+
+        <!-- Search Form -->
+        <div class="mt-12 flex justify-center">
+            <form method="GET" action="{{ route('home') }}" class="w-full">
+                <div class="relative">
+                    <input
+                        name="q"
+                        value="{{ request('q') }}"
+                        type="text"
+                        placeholder="Search for anything..."
+                        class="w-full rounded-full border-0 bg-white py-4 pl-16 pr-100 text-lg text-jet placeholder-slate/60 shadow-xl ring-2 ring-silver/50 transition-all duration-200 focus:ring-4 focus:ring-coral focus:shadow-2xl focus:outline-none"
+                    >
+                    <svg class="absolute left-6 top-1/2 h-7 w-7 -translate-y-1/2 text-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </form>
         </div>
     </section>
     @endguest
