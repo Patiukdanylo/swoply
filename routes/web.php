@@ -14,6 +14,7 @@ use App\Livewire\SwipeBrowser;
 use App\Livewire\Inbox;
 use App\Livewire\Conversation;
 use App\Livewire\Checkout;
+use App\Livewire\Notifications;
 use App\Livewire\MyOrders;
 use App\Livewire\SellerOrders;
 use App\Livewire\Admin\AdminListings;
@@ -55,6 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', UserDashboard::class)->name('dashboard');
     Route::get('/inbox', Inbox::class)->name('inbox');
     Route::get('/conversation/{user}/{listing?}', Conversation::class)->name('conversation');
+    Route::get('/notifications', Notifications::class)->name('notifications');
     
     // Orders
     Route::get('/checkout/{product}', Checkout::class)->name('checkout');

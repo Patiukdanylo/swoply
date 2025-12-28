@@ -5,6 +5,7 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\Product;
 use App\Models\Order;
+use App\Notifications\NewOrderNotification;
 use Illuminate\Support\Facades\Auth;
 use Stripe\Stripe;
 use Stripe\PaymentIntent;
@@ -153,6 +154,10 @@ class Checkout extends Component
             'stripe_payment_status' => 'pending',
         ]);
 
+        // Notify the seller about the new order
+        $order->load(['product.images', 'buyer']);
+        $this->product->user->notify(new NewOrderNotification($order));
+
         session()->flash('success', 'Order placed successfully! Waiting for seller approval.');
         
         return $this->redirect(route('orders.my'), navigate: true);
@@ -213,6 +218,10 @@ class Checkout extends Component
             'stripe_payment_status' => 'succeeded',
             'paid_at' => now(),
         ]);
+
+        // Notify the seller about the new order
+        $order->load(['product.images', 'buyer']);
+        $this->product->user->notify(new NewOrderNotification($order));
 
         session()->flash('success', 'Payment successful! Order placed. Waiting for seller approval.');
         

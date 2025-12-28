@@ -6,6 +6,7 @@ use Livewire\Component;
 use App\Models\Message;
 use App\Models\User;
 use App\Models\Product;
+use App\Notifications\NewMessageNotification;
 use Illuminate\Support\Facades\Auth;
 
 class Conversation extends Component
@@ -38,12 +39,16 @@ class Conversation extends Component
             'newMessage' => 'required|string|max:2000',
         ]);
 
-        Message::create([
+        $message = Message::create([
             'sender_id' => Auth::id(),
             'receiver_id' => $this->otherUser->id,
             'product_id' => $this->listing?->id,
             'body' => $this->newMessage,
         ]);
+
+        // Notify the receiver about the new message
+        $message->load(['sender', 'listing']);
+        $this->otherUser->notify(new NewMessageNotification($message));
 
         $this->newMessage = '';
         

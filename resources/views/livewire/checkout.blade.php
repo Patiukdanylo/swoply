@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-mint/5 py-8">
+<div id="checkout-component" class="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-mint/5 py-8">
     <div class="mx-auto max-w-5xl px-4">
         
         <!-- Header with Back Link -->
@@ -488,7 +488,12 @@
                     if (buttonText) buttonText.classList.remove('hidden');
                     if (spinner) spinner.classList.add('hidden');
                 } else if (paymentIntent.status === 'succeeded') {
-                    Livewire.find(document.querySelector('[wire\\:id]').getAttribute('wire:id')).confirmPayment(paymentIntent.id);
+                    // Get the Checkout Livewire component specifically and call confirmPayment
+                    const checkoutEl = document.getElementById('checkout-component');
+                    if (checkoutEl) {
+                        const wireId = checkoutEl.getAttribute('wire:id');
+                        Livewire.find(wireId).call('confirmPayment', paymentIntent.id);
+                    }
                 }
             } catch (err) {
                 console.error(err);
