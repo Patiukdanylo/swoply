@@ -8,7 +8,7 @@ class LoginResponse implements LoginResponseContract
 {
     public function toResponse($request)
     {
-        $home = $request->user()->isAdmin() ? '/admin/dashboard' : '/dashboard';
+        $home = $request->user()->isAdmin() ? '/admin/dashboard' : '/';
 
         return redirect()->intended($home);
     }

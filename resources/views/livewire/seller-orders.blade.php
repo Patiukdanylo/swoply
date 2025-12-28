@@ -1,35 +1,41 @@
-<div class="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-coral/5 py-8">
-    <div class="mx-auto max-w-6xl px-4">
+<div class="min-h-screen bg-gradient-to-b from-[#C1C1C1]/10 to-white">
+    <div class="mx-auto max-w-6xl px-6 py-8">
         
         <!-- Header -->
-        <div class="mb-8 flex items-center justify-between">
+        <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h1 class="text-3xl font-bold text-jet">Manage Orders</h1>
-                <p class="mt-1 text-slate">Review and process incoming orders</p>
+                <h1 class="text-3xl font-bold text-[#2C4251]">Selling Orders</h1>
+                <p class="mt-1 text-[#C1C1C1]">Review and process incoming orders</p>
             </div>
             @if($pendingCount > 0)
-                <div class="rounded-full bg-gold/10 px-4 py-2">
-                    <span class="text-sm font-medium text-gold">{{ $pendingCount }} pending {{ Str::plural('order', $pendingCount) }}</span>
+                <div class="inline-flex items-center gap-2 rounded-full bg-[#D16666]/10 px-5 py-2.5 ring-1 ring-[#D16666]/30">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#D16666] text-xs font-bold text-white">{{ $pendingCount }}</span>
+                    <span class="text-sm font-medium text-[#D16666]">pending {{ Str::plural('order', $pendingCount) }}</span>
                 </div>
             @endif
         </div>
 
         @if(session('success'))
-            <div class="mb-6 rounded-xl bg-mint/10 p-4 text-sm text-mint">
-                {{ session('success') }}
+            <div class="mb-6 rounded-xl bg-[#B6C649]/20 p-4 text-[#2C4251] ring-1 ring-[#B6C649]/30">
+                <div class="flex items-center gap-2">
+                    <svg class="h-5 w-5 text-[#B6C649]" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    {{ session('success') }}
+                </div>
             </div>
         @endif
 
         <!-- Filter Tabs -->
-        <div class="mb-6 flex flex-wrap gap-2">
+        <div class="mb-8 flex flex-wrap gap-2">
             @foreach(['all' => 'All Orders', 'pending' => 'Pending', 'approved' => 'Approved', 'shipped' => 'Shipped', 'completed' => 'Completed', 'rejected' => 'Rejected'] as $key => $label)
                 <button 
                     wire:click="setFilter('{{ $key }}')"
-                    class="rounded-full px-4 py-2 text-sm font-medium transition-all {{ $filter === $key ? 'bg-gradient-to-r from-coral to-rose text-white shadow-md' : 'bg-white text-slate ring-1 ring-silver/30 hover:bg-zinc-50' }}"
+                    class="rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 {{ $filter === $key ? 'bg-[#2C4251] text-white shadow-lg' : 'bg-white text-[#2C4251] ring-1 ring-[#C1C1C1]/30 hover:bg-[#C1C1C1]/10' }}"
                 >
                     {{ $label }}
                     @if($key === 'pending' && $pendingCount > 0)
-                        <span class="ml-1 rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ $pendingCount }}</span>
+                        <span class="ml-1 rounded-full {{ $filter === $key ? 'bg-[#D16666]' : 'bg-[#D16666]' }} px-2 py-0.5 text-xs text-white">{{ $pendingCount }}</span>
                     @endif
                 </button>
             @endforeach
@@ -132,14 +138,20 @@
                 {{ $orders->links() }}
             </div>
         @else
-            <div class="rounded-2xl bg-white p-12 text-center shadow-lg ring-1 ring-silver/30">
-                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-coral/10">
-                    <svg class="h-8 w-8 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="rounded-2xl border-2 border-dashed border-[#C1C1C1]/30 p-16 text-center">
+                <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#2C4251]/10">
+                    <svg class="h-10 w-10 text-[#2C4251]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-jet">No orders yet</h3>
-                <p class="mt-1 text-slate">When buyers order your items, they'll appear here.</p>
+                <h3 class="text-xl font-bold text-[#2C4251]">No orders yet</h3>
+                <p class="mt-2 text-[#C1C1C1]">When buyers order your items, they'll appear here.</p>
+                <a href="{{ route('listing.create') }}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#B6C649] px-6 py-3 font-semibold text-white shadow-lg transition-all hover:scale-105">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Create a Listing
+                </a>
             </div>
         @endif
     </div>
