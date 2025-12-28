@@ -100,26 +100,28 @@
 
                         <!-- Status Timeline -->
                         @if($order->status !== 'cancelled' && $order->status !== 'rejected')
-                        <div class="mt-4 flex items-center gap-2 text-xs">
-                            <span class="flex items-center gap-1 {{ $order->created_at ? 'text-mint' : 'text-silver' }}">
-                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
-                                Ordered
-                            </span>
-                            <div class="h-px flex-1 bg-silver/50"></div>
-                            <span class="flex items-center gap-1 {{ $order->approved_at ? 'text-mint' : 'text-silver' }}">
-                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
-                                Approved
-                            </span>
-                            <div class="h-px flex-1 bg-silver/50"></div>
-                            <span class="flex items-center gap-1 {{ $order->shipped_at ? 'text-mint' : 'text-silver' }}">
-                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
-                                Shipped
-                            </span>
-                            <div class="h-px flex-1 bg-silver/50"></div>
-                            <span class="flex items-center gap-1 {{ $order->completed_at ? 'text-mint' : 'text-silver' }}">
-                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
-                                Completed
-                            </span>
+                        <div class="mt-4 overflow-x-auto">
+                            <div class="flex items-center gap-2 text-xs min-w-max">
+                                <span class="flex items-center gap-1 {{ $order->created_at ? 'text-mint' : 'text-silver' }}">
+                                    <svg class="h-3 w-3 sm:h-4 sm:w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
+                                    <span class="whitespace-nowrap">Ordered</span>
+                                </span>
+                                <div class="h-px w-4 sm:w-8 flex-shrink-0 bg-silver/50"></div>
+                                <span class="flex items-center gap-1 {{ $order->approved_at ? 'text-mint' : 'text-silver' }}">
+                                    <svg class="h-3 w-3 sm:h-4 sm:w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
+                                    <span class="whitespace-nowrap">Approved</span>
+                                </span>
+                                <div class="h-px w-4 sm:w-8 flex-shrink-0 bg-silver/50"></div>
+                                <span class="flex items-center gap-1 {{ $order->shipped_at ? 'text-mint' : 'text-silver' }}">
+                                    <svg class="h-3 w-3 sm:h-4 sm:w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
+                                    <span class="whitespace-nowrap">Shipped</span>
+                                </span>
+                                <div class="h-px w-4 sm:w-8 flex-shrink-0 bg-silver/50"></div>
+                                <span class="flex items-center gap-1 {{ $order->completed_at ? 'text-mint' : 'text-silver' }}">
+                                    <svg class="h-3 w-3 sm:h-4 sm:w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4"/></svg>
+                                    <span class="whitespace-nowrap">Completed</span>
+                                </span>
+                            </div>
                         </div>
                         @endif
 

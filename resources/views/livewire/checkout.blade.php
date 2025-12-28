@@ -12,43 +12,43 @@
         </div>
 
         <!-- Progress Steps -->
-        <div class="mb-8">
-            <div class="flex items-center justify-center">
+        <div class="mb-8 overflow-x-auto">
+            <div class="flex items-center justify-center min-w-max px-4 sm:px-0">
                 <div class="flex items-center">
                     <!-- Step 1 -->
                     <div class="flex items-center">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full {{ $step >= 1 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} font-semibold transition-all">
+                        <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full {{ $step >= 1 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} text-sm sm:text-base font-semibold transition-all">
                             @if($step > 1)
-                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             @else
                                 1
                             @endif
                         </div>
-                        <span class="ml-2 text-sm font-medium {{ $step >= 1 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Details</span>
+                        <span class="ml-2 text-xs sm:text-sm font-medium {{ $step >= 1 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Details</span>
                     </div>
                     
-                    <div class="mx-4 h-0.5 w-16 {{ $step >= 2 ? 'bg-[#B6C649]' : 'bg-zinc-200' }} transition-all"></div>
+                    <div class="mx-2 sm:mx-4 h-0.5 w-8 sm:w-16 {{ $step >= 2 ? 'bg-[#B6C649]' : 'bg-zinc-200' }} transition-all"></div>
                     
                     <!-- Step 2 -->
                     <div class="flex items-center">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full {{ $step >= 2 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} font-semibold transition-all">
+                        <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full {{ $step >= 2 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} text-sm sm:text-base font-semibold transition-all">
                             @if($step > 2)
-                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             @else
                                 2
                             @endif
                         </div>
-                        <span class="ml-2 text-sm font-medium {{ $step >= 2 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Payment</span>
+                        <span class="ml-2 text-xs sm:text-sm font-medium {{ $step >= 2 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Payment</span>
                     </div>
                     
-                    <div class="mx-4 h-0.5 w-16 {{ $step >= 3 ? 'bg-[#B6C649]' : 'bg-zinc-200' }} transition-all"></div>
+                    <div class="mx-2 sm:mx-4 h-0.5 w-8 sm:w-16 {{ $step >= 3 ? 'bg-[#B6C649]' : 'bg-zinc-200' }} transition-all"></div>
                     
                     <!-- Step 3 -->
                     <div class="flex items-center">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-full {{ $step >= 3 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} font-semibold transition-all">
+                        <div class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full {{ $step >= 3 ? 'bg-[#B6C649] text-white' : 'bg-zinc-200 text-zinc-500' }} text-sm sm:text-base font-semibold transition-all">
                             3
                         </div>
-                        <span class="ml-2 text-sm font-medium {{ $step >= 3 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Confirm</span>
+                        <span class="ml-2 text-xs sm:text-sm font-medium {{ $step >= 3 ? 'text-[#2C4251]' : 'text-zinc-400' }}">Confirm</span>
                     </div>
                 </div>
             </div>

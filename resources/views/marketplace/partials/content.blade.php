@@ -11,17 +11,17 @@
     
 
         <!-- Search Form -->
-        <div class="mt-12 flex justify-center">
-            <form method="GET" action="{{ route('home') }}" class="w-full">
+        <div class="mt-8 sm:mt-12 w-full px-4">
+            <form method="GET" action="{{ route('home') }}" class="mx-auto w-[70%] sm:w-[60%] md:w-[75%] lg:w-[85%] xl:w-[90%]">
                 <div class="relative">
                     <input
                         name="q"
                         value="{{ request('q') }}"
                         type="text"
                         placeholder="Search for anything..."
-                        class="w-full rounded-full border-0 bg-white py-4 pl-16 pr-100 text-lg text-[#2C4251] placeholder-[#C1C1C1] shadow-xl ring-2 ring-[#C1C1C1]/50 transition-all duration-200 focus:ring-4 focus:ring-[#B6C649] focus:shadow-2xl focus:outline-none"
+                        class="w-full rounded-full border-0 bg-zinc-50 py-3 sm:py-4 pl-11 sm:pl-14 pr-4 sm:pr-6 text-sm sm:text-base text-[#2C4251] placeholder-zinc-400 shadow-xl ring-2 ring-[#C1C1C1]/50 transition-all duration-200 focus:bg-white focus:ring-4 focus:ring-[#B6C649] focus:shadow-2xl focus:outline-none"
                     >
-                    <svg class="absolute left-6 top-1/2 h-7 w-7 -translate-y-1/2 text-[#C1C1C1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="absolute left-4 sm:left-5 top-1/2 h-4 w-4 sm:h-5 sm:w-5 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
                 </div>
@@ -231,12 +231,12 @@
             </div>
         </div>
 
-        <!-- Product Grid (4-column) -->
+        <!-- Product Grid (2-column mobile, 4-column desktop) -->
         @if(isset($products) && $products->count() > 0)
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid grid-cols-2 gap-2 sm:gap-4 md:gap-6 md:grid-cols-3 lg:grid-cols-4">
                 @foreach($products as $product)
                     <a href="{{ route('listing.show', $product->id) }}" class="group">
-                        <article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#C1C1C1]/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:ring-[#B6C649]/50">
+                        <article class="flex h-full flex-col overflow-hidden rounded-xl sm:rounded-2xl bg-white shadow-sm ring-1 ring-[#C1C1C1]/30 transition-all duration-300 hover:shadow-xl hover:ring-[#B6C649]/50">
                             <!-- Image Container (Square) -->
                             <div class="relative aspect-square w-full overflow-hidden bg-zinc-100">
                                 @if($product->images && $product->images->count() > 0)
@@ -247,52 +247,49 @@
                                     >
                                 @else
                                     <div class="flex h-full w-full items-center justify-center">
-                                        <svg class="h-12 w-12 text-[#C1C1C1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg class="h-8 w-8 sm:h-12 sm:w-12 text-[#C1C1C1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                         </svg>
                                     </div>
                                 @endif
                                 
-                                <!-- Overlay on hover -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#2C4251]/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                                
                                 <!-- Price Badge -->
-                                <div class="absolute right-3 top-3">
-                                    <span class="rounded-full bg-white/95 px-3 py-1.5 text-sm font-bold text-[#2C4251] shadow-md backdrop-blur-sm">
-                                        ${{ number_format((float) $product->price, 2) }}
+                                <div class="absolute right-1.5 top-1.5 sm:right-3 sm:top-3">
+                                    <span class="rounded-full bg-white/95 px-1.5 py-0.5 sm:px-3 sm:py-1.5 text-xs sm:text-sm font-bold text-[#2C4251] shadow-md backdrop-blur-sm">
+                                        ${{ number_format((float) $product->price, 0) }}
                                     </span>
                                 </div>
 
-                                <!-- Favorite Button -->
-                                <button class="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#C1C1C1] shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-white hover:text-[#D16666]">
-                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                                    </svg>
-                                </button>
-
-                                <!-- Condition Badge -->
+                                <!-- Condition Badge (hidden on mobile) -->
                                 @if($product->condition)
-                                    <div class="absolute bottom-3 left-3">
-                                        <span class="rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium capitalize text-[#2C4251] shadow-sm backdrop-blur-sm">
+                                    <div class="absolute bottom-1.5 left-1.5 sm:bottom-3 sm:left-3 hidden sm:block">
+                                        <span class="rounded-full bg-white/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium capitalize text-[#2C4251] shadow-sm backdrop-blur-sm">
                                             {{ $product->condition }}
                                         </span>
                                     </div>
                                 @endif
                             </div>
 
-                            <div class="flex flex-1 flex-col p-4">
+                            <div class="flex flex-1 flex-col p-2 sm:p-4">
                                 <!-- Title -->
-                                <h3 class="font-semibold text-[#2C4251] transition-colors group-hover:text-[#B6C649]">
-                                    {{ Str::limit($product->title, 35) }}
+                                <h3 class="text-xs sm:text-base font-semibold text-[#2C4251] line-clamp-1 sm:line-clamp-2 transition-colors group-hover:text-[#B6C649]">
+                                    {{ Str::limit($product->title, 25) }}
                                 </h3>
 
-                                <!-- Description -->
-                                <p class="mt-1.5 line-clamp-2 flex-1 text-sm text-[#C1C1C1]">
+                                <!-- Description (hidden on mobile) -->
+                                <p class="hidden sm:block mt-1.5 line-clamp-2 flex-1 text-sm text-[#C1C1C1]">
                                     {{ Str::limit($product->description ?? 'No description available', 70) }}
                                 </p>
 
-                                <!-- Meta Info -->
-                                <div class="mt-auto pt-4 flex items-center justify-between">
+                                <!-- Category tag (compact on mobile) -->
+                                <div class="mt-1 sm:mt-3">
+                                    <span class="rounded-full bg-[#B6C649]/10 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium text-[#B6C649]">
+                                        {{ Str::limit($product->category?->name ?? 'Other', 10) }}
+                                    </span>
+                                </div>
+
+                                <!-- Meta Info (hidden on mobile) -->
+                                <div class="hidden sm:flex mt-auto pt-4 items-center justify-between">
                                     <div class="flex items-center gap-2">
                                         <div class="flex h-7 w-7 items-center justify-center rounded-full bg-[#2C4251]/10 text-xs font-medium text-[#2C4251]">
                                             {{ substr($product->user?->name ?? 'U', 0, 1) }}
@@ -306,21 +303,6 @@
                                             </svg>
                                             <span class="text-xs font-medium text-[#2C4251]">{{ $product->averageRating() }}</span>
                                         </div>
-                                    @endif
-                                </div>
-
-                                <!-- Tags -->
-                                <div class="mt-3 flex flex-wrap gap-1.5">
-                                    <span class="rounded-full bg-[#B6C649]/10 px-2.5 py-1 text-xs font-medium text-[#B6C649]">
-                                        {{ $product->category?->name ?? 'Uncategorized' }}
-                                    </span>
-                                    @if($product->location)
-                                        <span class="inline-flex items-center gap-1 rounded-full bg-[#C1C1C1]/10 px-2.5 py-1 text-xs font-medium text-[#C1C1C1]">
-                                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                            </svg>
-                                            {{ Str::limit($product->location, 12) }}
-                                        </span>
                                     @endif
                                 </div>
                             </div>

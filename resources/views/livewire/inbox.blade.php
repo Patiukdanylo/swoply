@@ -1,5 +1,5 @@
 <div class="min-h-screen bg-gradient-to-b from-[#C1C1C1]/10 to-white">
-    <div class="mx-auto max-w-4xl px-6 py-8">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 py-6 sm:py-8">
         <!-- Header -->
         <div class="mb-8 flex items-center justify-between">
             <div>
@@ -19,42 +19,47 @@
                 @foreach($conversations as $conversation)
                     <a 
                         href="{{ route('conversation', ['user' => $conversation->other_user_id, 'listing' => $conversation->product_id]) }}"
-                        class="group flex items-center gap-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-[#C1C1C1]/20 transition-all duration-200 hover:scale-[1.01] hover:shadow-xl {{ $conversation->unread_count > 0 ? 'ring-[#D16666]/50' : '' }}"
+                        class="group flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-2xl bg-white p-4 sm:p-5 shadow-lg ring-1 ring-[#C1C1C1]/20 transition-all duration-200 hover:shadow-xl {{ $conversation->unread_count > 0 ? 'ring-[#D16666]/50' : '' }}"
                     >
-                        <!-- User Avatar -->
-                        <div class="relative shrink-0">
-                            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#2C4251] text-lg font-bold text-white">
-                                {{ strtoupper(substr($conversation->other_user->name ?? '?', 0, 1)) }}
-                            </div>
-                            @if($conversation->unread_count > 0)
-                                <span class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#D16666] text-xs font-bold text-white ring-2 ring-white">
-                                    {{ $conversation->unread_count > 9 ? '9+' : $conversation->unread_count }}
-                                </span>
-                            @endif
-                        </div>
-
-                        <!-- Conversation Info -->
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
-                                <span class="font-semibold text-[#2C4251] {{ $conversation->unread_count > 0 ? 'text-[#2C4251]' : '' }}">
-                                    {{ $conversation->other_user->name ?? 'Unknown User' }}
-                                </span>
-                                @if($conversation->listing)
-                                    <span class="truncate rounded-full bg-[#B6C649]/20 px-3 py-0.5 text-xs font-medium text-[#2C4251]">
-                                        {{ Str::limit($conversation->listing->title, 20) }}
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <!-- User Avatar -->
+                            <div class="relative shrink-0">
+                                <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#2C4251] text-base sm:text-lg font-bold text-white">
+                                    {{ strtoupper(substr($conversation->other_user->name ?? '?', 0, 1)) }}
+                                </div>
+                                @if($conversation->unread_count > 0)
+                                    <span class="absolute -right-1 -top-1 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#D16666] text-[10px] sm:text-xs font-bold text-white ring-2 ring-white">
+                                        {{ $conversation->unread_count > 9 ? '9+' : $conversation->unread_count }}
                                     </span>
                                 @endif
                             </div>
-                            <p class="mt-1 truncate text-sm {{ $conversation->unread_count > 0 ? 'font-medium text-[#2C4251]' : 'text-[#C1C1C1]' }}">
-                                @if($conversation->latest_message->sender_id === auth()->id())
-                                    <span class="text-[#C1C1C1]">You: </span>
+
+                            <!-- Conversation Info -->
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+                                    <span class="font-semibold text-[#2C4251] {{ $conversation->unread_count > 0 ? 'text-[#2C4251]' : '' }}">
+                                        {{ $conversation->other_user->name ?? 'Unknown User' }}
+                                    </span>
+                                    <span class="text-xs text-[#C1C1C1] sm:hidden">
+                                        · {{ $conversation->latest_message->created_at->diffForHumans(null, true) }}
+                                    </span>
+                                </div>
+                                @if($conversation->listing)
+                                    <span class="mt-1 inline-block truncate rounded-full bg-[#B6C649]/20 px-2 sm:px-3 py-0.5 text-xs font-medium text-[#2C4251] max-w-[200px]">
+                                        {{ Str::limit($conversation->listing->title, 20) }}
+                                    </span>
                                 @endif
-                                {{ Str::limit($conversation->latest_message->body, 50) }}
-                            </p>
+                                <p class="mt-1 truncate text-sm {{ $conversation->unread_count > 0 ? 'font-medium text-[#2C4251]' : 'text-[#C1C1C1]' }}">
+                                    @if($conversation->latest_message->sender_id === auth()->id())
+                                        <span class="text-[#C1C1C1]">You: </span>
+                                    @endif
+                                    {{ Str::limit($conversation->latest_message->body, 40) }}
+                                </p>
+                            </div>
                         </div>
 
-                        <!-- Listing Thumbnail + Time -->
-                        <div class="flex shrink-0 items-center gap-4">
+                        <!-- Listing Thumbnail + Time (Desktop) -->
+                        <div class="hidden sm:flex shrink-0 items-center gap-4">
                             @if($conversation->listing && $conversation->listing->images->count() > 0)
                                 <div class="h-12 w-12 overflow-hidden rounded-xl bg-[#C1C1C1]/20">
                                     <img 

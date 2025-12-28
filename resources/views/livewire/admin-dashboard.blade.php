@@ -1,11 +1,11 @@
-<div class="p-6">
-    <div class="mb-6 flex items-center justify-between">
-        <h1 class="text-2xl font-bold dark:text-white">Admin Dashboard</h1>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ now()->format('l, F j, Y') }}</p>
+<div class="p-4 sm:p-6">
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h1 class="text-xl sm:text-2xl font-bold dark:text-white">Admin Dashboard</h1>
+        <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">{{ now()->format('l, F j, Y') }}</p>
     </div>
 
     <!-- Quick Actions -->
-    <div class="mb-6 flex flex-wrap gap-3">
+    <div class="mb-6 flex flex-wrap gap-2 sm:gap-3">
         <a href="{{ route('admin.listings') }}" class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
             Manage Listings

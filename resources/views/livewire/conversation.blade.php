@@ -1,21 +1,21 @@
-<div class="flex h-[calc(100vh-4rem)] flex-col p-6" wire:poll.5s="markAsRead">
+<div class="flex h-[calc(100vh-4rem)] flex-col p-4 sm:p-6" wire:poll.5s="markAsRead">
     <!-- Header -->
-    <div class="mb-4 flex items-center justify-between border-b pb-4 dark:border-zinc-700">
-        <div class="flex items-center gap-4">
+    <div class="mb-4 flex flex-col gap-3 border-b pb-4 dark:border-zinc-700 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3 sm:gap-4">
             <a href="{{ route('inbox') }}" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-300">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
                 </svg>
             </a>
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-200 text-sm font-medium text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
+                <div class="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-zinc-200 text-sm font-medium text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
                     {{ strtoupper(substr($otherUser->name, 0, 1)) }}
                 </div>
-                <div>
-                    <h1 class="font-semibold dark:text-white">{{ $otherUser->name }}</h1>
+                <div class="min-w-0">
+                    <h1 class="font-semibold dark:text-white truncate">{{ $otherUser->name }}</h1>
                     @if($listing)
-                        <p class="text-xs text-zinc-500 dark:text-zinc-400">
-                            Regarding: <a href="{{ route('listing.show', $listing->id) }}" class="underline hover:text-zinc-700 dark:hover:text-zinc-300">{{ Str::limit($listing->title, 30) }}</a>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+                            Regarding: <a href="{{ route('listing.show', $listing->id) }}" class="underline hover:text-zinc-700 dark:hover:text-zinc-300">{{ Str::limit($listing->title, 20) }}</a>
                         </p>
                     @endif
                 </div>
@@ -23,14 +23,14 @@
         </div>
 
         @if($listing)
-            <a href="{{ route('listing.show', $listing->id) }}" class="hidden items-center gap-3 rounded-lg border p-2 transition hover:bg-zinc-50 sm:flex dark:border-zinc-700 dark:hover:bg-zinc-800">
+            <a href="{{ route('listing.show', $listing->id) }}" class="flex items-center gap-3 rounded-lg border p-2 transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800">
                 @if($listing->images->count() > 0)
-                    <div class="h-10 w-10 overflow-hidden rounded bg-zinc-100 dark:bg-zinc-700">
+                    <div class="h-10 w-10 shrink-0 overflow-hidden rounded bg-zinc-100 dark:bg-zinc-700">
                         <img src="{{ asset('storage/' . $listing->images->first()->image_path) }}" alt="" class="h-full w-full object-cover">
                     </div>
                 @endif
-                <div class="text-right">
-                    <p class="text-sm font-medium dark:text-white">{{ Str::limit($listing->title, 20) }}</p>
+                <div class="min-w-0 text-left sm:text-right">
+                    <p class="text-sm font-medium dark:text-white truncate">{{ Str::limit($listing->title, 20) }}</p>
                     <p class="text-xs font-semibold text-green-600 dark:text-green-400">${{ number_format($listing->price, 2) }}</p>
                 </div>
             </a>

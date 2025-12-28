@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-4xl px-4 py-8" x-data="{ fromSwiply: new URLSearchParams(window.location.search).get('from') === 'swiply' }">
+<div class="mx-auto max-w-4xl px-4 py-6 sm:py-8" x-data="{ fromSwiply: new URLSearchParams(window.location.search).get('from') === 'swiply' }">
     <!-- Back Button -->
     <div class="mb-6 flex items-center justify-between">
         <a :href="fromSwiply ? '{{ route('swipe') }}?resume={{ $listing->id }}' : '{{ route('home') }}'" class="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900">
@@ -117,10 +117,10 @@
 
         <!-- Details Section -->
         <div>
-            <div class="flex items-start justify-between gap-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-gray-900">{{ $listing->title }}</h1>
-                    <p class="mt-1 text-3xl font-bold text-gray-900">${{ number_format($listing->price, 2) }}</p>
+            <div class="flex items-start justify-between gap-3 sm:gap-4">
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">{{ $listing->title }}</h1>
+                    <p class="mt-1 text-2xl sm:text-3xl font-bold text-gray-900">${{ number_format($listing->price, 2) }}</p>
                 </div>
                 
                 <!-- Favourite Button -->

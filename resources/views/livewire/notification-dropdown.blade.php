@@ -19,7 +19,7 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 scale-100"
          x-transition:leave-end="opacity-0 scale-95"
-         class="absolute left-0 z-50 mt-2 w-80 origin-top-left rounded-2xl bg-white shadow-xl ring-1 ring-black/5 lg:left-full lg:top-0 lg:ml-2 lg:mt-0"
+         class="fixed left-1/2 top-14 z-50 w-[calc(100vw-2rem)] max-w-80 -translate-x-1/2 origin-top rounded-2xl bg-white shadow-xl ring-1 ring-black/5 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:translate-x-0 sm:origin-top-right lg:left-full lg:right-auto lg:top-0 lg:ml-2 lg:mt-0 lg:origin-top-left"
          style="display: none;">
         
         <!-- Header -->

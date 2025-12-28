@@ -9,27 +9,27 @@
                 </h1>
                 <p class="text-sm text-[#C1C1C1]">Find your next treasure</p>
             </div>
-            <div class="flex items-center gap-3">
-                <!-- Stats -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Stats - Compact on mobile, expanded on desktop -->
                 @auth
-                <div class="hidden sm:flex items-center gap-4 rounded-full bg-white px-4 py-2 shadow-md ring-1 ring-[#C1C1C1]/30">
-                    <div class="flex items-center gap-1.5">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-[#2C4251]/10 text-[#2C4251]">
-                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center gap-2 sm:gap-4 rounded-full bg-white px-3 sm:px-4 py-1.5 sm:py-2 shadow-md ring-1 ring-[#C1C1C1]/30">
+                    <div class="flex items-center gap-1 sm:gap-1.5">
+                        <div class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#2C4251]/10 text-[#2C4251]">
+                            <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-[#2C4251]">{{ $viewedCount }}</span>
+                        <span class="text-xs sm:text-sm font-medium text-[#2C4251]">{{ $viewedCount }}</span>
                     </div>
-                    <div class="h-4 w-px bg-[#C1C1C1]/50"></div>
-                    <div class="flex items-center gap-1.5">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-[#B6C649]/20 text-[#B6C649]">
-                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="h-3 sm:h-4 w-px bg-[#C1C1C1]/50"></div>
+                    <div class="flex items-center gap-1 sm:gap-1.5">
+                        <div class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#B6C649]/20 text-[#B6C649]">
+                            <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-[#2C4251]">{{ $savedCount }}</span>
+                        <span class="text-xs sm:text-sm font-medium text-[#2C4251]">{{ $savedCount }}</span>
                     </div>
                 </div>
                 @endauth
