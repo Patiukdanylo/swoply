@@ -29,3 +29,9 @@ REGULAR USERS:
   Email:    user4@swipe.test  |  Password: password
   Email:    user5@swipe.test  |  Password: password
 
+Card	Number
+Success	4242 4242 4242 4242
+Decline	4000 0000 0000 0002
+Requires Auth	4000 0025 0000 3155
+
+date: 1234 cvv any numbers

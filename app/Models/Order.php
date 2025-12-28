@@ -23,6 +23,9 @@ class Order extends Model
         'buyer_notes',
         'seller_notes',
         'payment_method',
+        'stripe_payment_intent_id',
+        'stripe_payment_status',
+        'paid_at',
         'approved_at',
         'shipped_at',
         'completed_at',
@@ -30,6 +33,7 @@ class Order extends Model
 
     protected $casts = [
         'total_amount' => 'decimal:2',
+        'paid_at' => 'datetime',
         'approved_at' => 'datetime',
         'shipped_at' => 'datetime',
         'completed_at' => 'datetime',
