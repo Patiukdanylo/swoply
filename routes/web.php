@@ -6,7 +6,6 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
 use App\Livewire\UserDashboard;
 use App\Livewire\AdminDashboard;
-use App\Livewire\ListingsIndex;
 use App\Livewire\CreateListing;
 use App\Livewire\ShowListing;
 use App\Livewire\EditListing;
@@ -30,10 +29,7 @@ use App\Livewire\Contact;
 | Public Routes
 |--------------------------------------------------------------------------
 */
-Route::name('public.')->group(function () {
-    Route::get('/', [MarketplaceController::class, 'index'])->name('home');
-    Route::get('/listings', ListingsIndex::class)->name('listings.index');
-});
+Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 
 // Listing routes (create must come before {listing} wildcard)
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -44,9 +40,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 // Public listing detail page
 Route::get('/listing/{listing}', ShowListing::class)->name('listing.show');
-
-// Alias for home route
-Route::get('/', [MarketplaceController::class, 'index'])->name('home');
 
 // Contact page
 Route::get('/contact', Contact::class)->name('contact');

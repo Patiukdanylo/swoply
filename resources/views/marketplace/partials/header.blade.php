@@ -1,10 +1,13 @@
 <header class="sticky top-0 z-50 bg-white shadow-sm">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <nav class="flex items-center justify-between py-3 sm:py-4">
-            <!-- Left: Logo/Home -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2 transition-all duration-200 hover:scale-105">
-                <img src="{{ asset('images/Logo.svg') }}" alt="Swoply" class="h-7 sm:h-8 w-auto">
-            </a>
+            <!-- Left: Back to Top Button -->
+            <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="flex items-center gap-2 rounded-full bg-[#2C4251] px-3 py-2 text-white transition-all duration-200 hover:scale-105 hover:bg-[#B6C649]">
+                <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                </svg>
+                <span class="text-xs sm:text-sm font-medium">Top</span>
+            </button>
 
             <!-- Right: Navigation (always visible) -->
             <div class="flex items-center gap-2 sm:gap-3">

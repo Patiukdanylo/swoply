@@ -16,7 +16,7 @@ Thank you for your order! Here are your order details:
 <x-mail::table>
 | Item | Price |
 |:-----|------:|
-| {{ $product->name }} | €{{ number_format($order->total_amount, 2) }} |
+| {{ $product->title }} | €{{ number_format($order->total_amount, 2) }} |
 | **Total** | **€{{ number_format($order->total_amount, 2) }}** |
 </x-mail::table>
 

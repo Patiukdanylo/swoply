@@ -3,10 +3,9 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
+use Illuminate\Support\Facades\Auth;
 
-#[Layout('components.layouts.marketplace')]
 class Contact extends Component
 {
     #[Rule('required|string|max:255')]
@@ -25,9 +24,9 @@ class Contact extends Component
 
     public function mount()
     {
-        if (auth()->check()) {
-            $this->name = auth()->user()->name;
-            $this->email = auth()->user()->email;
+        if (Auth::check()) {
+            $this->name = Auth::user()->name;
+            $this->email = Auth::user()->email;
         }
     }
 
@@ -44,6 +43,9 @@ class Contact extends Component
 
     public function render()
     {
-        return view('livewire.contact');
+        $layout = Auth::check() ? 'components.layouts.app' : 'components.layouts.marketplace';
+        
+        return view('livewire.contact')
+            ->layout($layout, ['title' => 'Contact Us']);
     }
 }

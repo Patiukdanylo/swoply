@@ -25,12 +25,12 @@ class NewOrderNotification extends Notification
             'type' => 'new_order',
             'order_id' => $this->order->id,
             'product_id' => $this->order->product_id,
-            'product_name' => $this->order->product->name,
+            'product_name' => $this->order->product->title,
             'product_image' => $this->order->product->images->first()?->image_path,
             'buyer_id' => $this->order->buyer_id,
             'buyer_name' => $this->order->buyer->name,
             'amount' => $this->order->total_amount,
-            'message' => $this->order->buyer->name . ' ordered your "' . $this->order->product->name . '"',
+            'message' => $this->order->buyer->name . ' ordered your "' . $this->order->product->title . '"',
         ];
     }
 }

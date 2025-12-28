@@ -28,7 +28,7 @@ class NewMessageNotification extends Notification
             'sender_name' => $this->message->sender->name,
             'sender_avatar' => $this->message->sender->avatar,
             'product_id' => $this->message->product_id,
-            'product_name' => $this->message->listing?->name,
+            'product_name' => $this->message->listing?->title,
             'preview' => \Illuminate\Support\Str::limit($this->message->body, 50),
             'message' => $this->message->sender->name . ' sent you a message',
         ];
