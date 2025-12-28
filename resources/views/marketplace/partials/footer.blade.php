@@ -50,7 +50,7 @@
                         <a href="#" class="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1 inline-block">Safety Tips</a>
                     </li>
                     <li>
-                        <a href="#" class="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1 inline-block">Contact Us</a>
+                        <a href="{{ route('contact') }}" class="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1 inline-block">Contact Us</a>
                     </li>
                 </ul>
             </div>
