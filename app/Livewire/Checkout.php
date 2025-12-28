@@ -5,8 +5,10 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\Product;
 use App\Models\Order;
+use App\Mail\OrderConfirmation;
 use App\Notifications\NewOrderNotification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Stripe\Stripe;
 use Stripe\PaymentIntent;
 
@@ -155,10 +157,13 @@ class Checkout extends Component
         ]);
 
         // Notify the seller about the new order
-        $order->load(['product.images', 'buyer']);
+        $order->load(['product.images', 'buyer', 'seller']);
         $this->product->user->notify(new NewOrderNotification($order));
 
-        session()->flash('success', 'Order placed successfully! Waiting for seller approval.');
+        // Send order confirmation email to buyer
+        Mail::to($this->shipping_email)->send(new OrderConfirmation($order));
+
+        session()->flash('success', 'Order placed successfully! Confirmation email sent.');
         
         return $this->redirect(route('orders.my'), navigate: true);
     }
@@ -220,10 +225,13 @@ class Checkout extends Component
         ]);
 
         // Notify the seller about the new order
-        $order->load(['product.images', 'buyer']);
+        $order->load(['product.images', 'buyer', 'seller']);
         $this->product->user->notify(new NewOrderNotification($order));
 
-        session()->flash('success', 'Payment successful! Order placed. Waiting for seller approval.');
+        // Send order confirmation email to buyer
+        Mail::to($this->shipping_email)->send(new OrderConfirmation($order));
+
+        session()->flash('success', 'Payment successful! Confirmation email sent.');
         
         return $this->redirect(route('orders.my'), navigate: true);
     }
