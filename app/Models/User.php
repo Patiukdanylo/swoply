@@ -69,6 +69,11 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar ? asset('storage/' . $this->avatar) : null;
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
