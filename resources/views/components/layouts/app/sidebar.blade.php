@@ -127,6 +127,16 @@
                 @endif
             </nav>
 
+            <!-- Notifications -->
+            <div class="border-t border-white/10 px-4 py-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-white/40">Notifications</span>
+                    <div class="[&_.notification-bell]:text-white/70 [&_.notification-bell]:hover:bg-white/10 [&_.notification-bell]:hover:text-white">
+                        <livewire:notification-dropdown />
+                    </div>
+                </div>
+            </div>
+
             <!-- User Profile -->
             <div class="border-t border-white/10 p-4">
                 <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3">
@@ -162,9 +172,14 @@
             <a href="{{ route('home') }}" wire:navigate>
                 <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-8 w-auto">
             </a>
-            <a href="{{ route('settings.profile') }}" wire:navigate class="flex h-8 w-8 items-center justify-center rounded-full bg-[#B6C649] text-xs font-bold text-white">
-                {{ auth()->user()->initials() }}
-            </a>
+            <div class="flex items-center gap-2">
+                <div class="[&_.notification-bell]:text-[#2C4251] [&_.notification-bell]:hover:bg-zinc-100">
+                    <livewire:notification-dropdown />
+                </div>
+                <a href="{{ route('settings.profile') }}" wire:navigate class="flex h-8 w-8 items-center justify-center rounded-full bg-[#B6C649] text-xs font-bold text-white">
+                    {{ auth()->user()->initials() }}
+                </a>
+            </div>
         </header>
 
         <!-- Mobile Menu -->
