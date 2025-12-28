@@ -200,5 +200,6 @@
         <x-toast />
 
         @fluxScripts
+        @stack('scripts')
     </body>
 </html>
