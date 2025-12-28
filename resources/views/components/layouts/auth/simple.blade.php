@@ -12,7 +12,7 @@
         </div>
 
         <div class="relative flex min-h-svh flex-col items-center justify-center gap-8 p-6 md:p-10">
-            <div class="flex w-full max-w-md flex-col gap-6">
+            <div class="flex w-full max-w-md lg:max-w-xl flex-col gap-6">
                 <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-4 transition-all duration-300 hover:scale-105" wire:navigate>
                     <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-20 w-auto brightness-0 invert drop-shadow-lg">

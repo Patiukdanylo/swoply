@@ -36,14 +36,34 @@ class Checkout extends Component
     public bool $cardComplete = false;
 
     protected $rules = [
-        'shipping_name' => 'required|string|max:255',
+        'shipping_name' => 'required|string|min:2|max:255',
         'shipping_email' => 'required|email|max:255',
-        'shipping_phone' => 'required|string|max:20',
-        'shipping_address' => 'required|string|max:255',
-        'shipping_city' => 'required|string|max:100',
-        'shipping_postal_code' => 'required|string|max:20',
-        'shipping_country' => 'required|string|max:100',
+        'shipping_phone' => 'required|string|min:8|max:20|regex:/^[+]?[0-9\s\-]+$/',
+        'shipping_address' => 'required|string|min:5|max:255',
+        'shipping_city' => 'required|string|min:2|max:100',
+        'shipping_postal_code' => 'required|string|min:3|max:20|regex:/^[A-Za-z0-9\s\-]+$/',
+        'shipping_country' => 'required|string|min:2|max:100',
         'buyer_notes' => 'nullable|string|max:1000',
+    ];
+
+    protected $messages = [
+        'shipping_name.required' => 'Please enter your full name.',
+        'shipping_name.min' => 'Name must be at least 2 characters.',
+        'shipping_email.required' => 'Please enter your email address.',
+        'shipping_email.email' => 'Please enter a valid email address.',
+        'shipping_phone.required' => 'Please enter your phone number.',
+        'shipping_phone.min' => 'Phone number must be at least 8 digits.',
+        'shipping_phone.regex' => 'Please enter a valid phone number (digits, spaces, and dashes only).',
+        'shipping_address.required' => 'Please enter your street address.',
+        'shipping_address.min' => 'Address must be at least 5 characters.',
+        'shipping_city.required' => 'Please enter your city.',
+        'shipping_city.min' => 'City name must be at least 2 characters.',
+        'shipping_postal_code.required' => 'Please enter your postal code.',
+        'shipping_postal_code.min' => 'Postal code must be at least 3 characters.',
+        'shipping_postal_code.regex' => 'Please enter a valid postal code.',
+        'shipping_country.required' => 'Please enter your country.',
+        'shipping_country.min' => 'Country name must be at least 2 characters.',
+        'buyer_notes.max' => 'Notes cannot exceed 1000 characters.',
     ];
 
     public function mount(Product $product): void

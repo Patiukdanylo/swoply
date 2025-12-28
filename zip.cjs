@@ -1,4 +1,4 @@
-const NAME = "Surname_Name_class";
+const NAME = "Patiuk_Danylo-Makarii_2ACS";
 
 const zl = require("zip-lib");
 
