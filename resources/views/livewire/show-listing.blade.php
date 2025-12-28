@@ -1,11 +1,24 @@
-<div class="mx-auto max-w-4xl px-4 py-8">
+<div class="mx-auto max-w-4xl px-4 py-8" x-data="{ fromSwiply: new URLSearchParams(window.location.search).get('from') === 'swiply' }">
     <!-- Back Button -->
-    <div class="mb-6">
-        <a href="{{ route('home') }}" class="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900">
+    <div class="mb-6 flex items-center justify-between">
+        <a :href="fromSwiply ? '{{ route('swipe') }}?resume={{ $listing->id }}' : '{{ route('home') }}'" class="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
-            Back to listings
+            <span x-text="fromSwiply ? 'Back to Swiply' : 'Back to listings'"></span>
+        </a>
+        
+        <!-- Back to Swiply Button (only show when came from Swiply) -->
+        <a 
+            x-show="fromSwiply"
+            x-cloak
+            href="{{ route('swipe') }}?resume={{ $listing->id }}" 
+            class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D16666] to-rose-400 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#D16666]/30 transition-all hover:scale-105 hover:shadow-xl"
+        >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            Continue Swiping
         </a>
     </div>
 
