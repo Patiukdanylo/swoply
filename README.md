@@ -1,37 +1,88 @@
-# Laravel 12 - starter project
+# Swoply - Marketplace
 
-- Clone this repository to the folder **C:\Sites_laravel**
-- Rename the folder in **project**
-- Start and open Laravel Herd
-  - Secure the site with `https` (the site will be available on `https://project.test`)
-- Open the folder **C:\Sites_laravel\project** in PHPStorm
-    - Rename the file **.env.example** to **.env**
-    - Run the command `composer install` in the terminal
-    - Run the command `npm install` in the terminal
-    - Run the command `php artisan storage:link`
-    - Run the command `php artisan key:generate`
-    - Run the command `php artisan migrate` (just enter or type `yes` when asked for creating the SQLite database)
-    - Run the command `npm run dev` to open the project in the browser
-- Configure your project (https://itf-laravel-12.netlify.app/config/laravel#initial-project-configuration)
+A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpine.js, Livewire, Laravel). Swoply lets users swipe through listings, save favorites, message sellers, and complete purchases with Stripe integration.
+
+## Features
+
+### For Users
+- **Swipe Discovery** - Browse listings with an intuitive swipe interface (like/pass)
+- **Create Listings** - Sell items with multiple photos, categories, conditions, and locations
+- **Favorites** - Save liked items for later
+- **Messaging** - Chat directly with sellers about listings
+- **Checkout** - Secure purchases with Stripe payment integration
+- **Order Tracking** - Track orders from purchase to delivery
+- **Profile Management** - Update profile, avatar, and address details
+- **Two-Factor Authentication** - Enhanced account security
+- **Dark/Light Theme** - Appearance customization
+
+### For Admins
+- **Dashboard** - Overview of platform statistics
+- **User Management** - View, edit roles, ban/unban users
+- **Listing Management** - Moderate and manage all listings
+- **Category Management** - Full CRUD for product categories
 
 
+## Installation
 
-SWIPE MARKETPLACE - SEEDED CREDENTIALS
+1. Clone the repository
 
-ADMIN:
-    Email:    admin@swipe.test
-    Password: password
- 
-REGULAR USERS:
-  Email:    user1@swipe.test  |  Password: password
-  Email:    user2@swipe.test  |  Password: password
-  Email:    user3@swipe.test  |  Password: password
-  Email:    user4@swipe.test  |  Password: password
-  Email:    user5@swipe.test  |  Password: password
+2. Install PHP dependencies
+   ```bash
+   composer install
+   ```
 
-Card	Number
-Success	4242 4242 4242 4242
-Decline	4000 0000 0000 0002
-Requires Auth	4000 0025 0000 3155
+3. Install Node dependencies
+   ```bash
+   npm install
+   ```
 
-date: 1234 cvv any numbers
+4. Configure environment
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+5. Set up Stripe
+   ```env
+   STRIPE_KEY=your_publishable_key
+   STRIPE_SECRET=your_secret_key
+   ```
+
+6. Create storage link
+   ```bash
+   php artisan storage:link
+   ```
+
+7. Run migrations and seed database
+   ```bash
+   php artisan migrate --seed
+   ```
+
+8. Start development server
+   ```bash
+   npm run dev
+   ```
+
+## Test Credentials
+
+### Admin Account
+| Email | Password |
+|-------|----------|
+| admin@swipe.test | password |
+
+### Regular Users
+| Email | Password |
+|-------|----------|
+| user1@swipe.test | password |
+| user2@swipe.test | password |
+| user3@swipe.test | password |
+| user4@swipe.test | password |
+| user5@swipe.test | password |
+
+### Stripe Test Cards
+| Type | Card Number |
+|------|-------------|
+| Success | 4242 4242 4242 4242 |
+| Decline | 4000 0000 0000 0002 |
+| Requires Auth | 4000 0025 0000 3155 |
+
