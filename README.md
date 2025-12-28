@@ -13,3 +13,19 @@
     - Run the command `php artisan migrate` (just enter or type `yes` when asked for creating the SQLite database)
     - Run the command `npm run dev` to open the project in the browser
 - Configure your project (https://itf-laravel-12.netlify.app/config/laravel#initial-project-configuration)
+
+
+
+SWIPE MARKETPLACE - SEEDED CREDENTIALS
+
+ADMIN:
+    Email:    admin@swipe.test
+    Password: password
+ 
+REGULAR USERS:
+  Email:    user1@swipe.test  |  Password: password
+  Email:    user2@swipe.test  |  Password: password
+  Email:    user3@swipe.test  |  Password: password
+  Email:    user4@swipe.test  |  Password: password
+  Email:    user5@swipe.test  |  Password: password
+

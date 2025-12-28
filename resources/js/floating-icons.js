@@ -19,6 +19,17 @@ class FloatingIcons {
             '/icons/tag.png'
         ];
         
+        // Different colors for each icon type
+        this.iconColors = [
+            '#2C4251',  // car - Blue
+            '#B6C649',  // construction - Green
+            '#D16666',  // football - Pink/Red
+            '#7C9CB5',  // iphone - Light Blue
+            '#E8B04B',  // monitor - Gold
+            '#9B6B9E',  // pot - Purple
+            '#5DADE2'   // tag - Sky Blue
+        ];
+        
         this.init();
     }
     
@@ -103,9 +114,23 @@ class FloatingIcons {
         this.ctx.translate(icon.x, icon.y);
         this.ctx.rotate(icon.rotation);
         
-        this.ctx.globalAlpha = 0.6;
+        // Draw the icon with color tint
+        this.ctx.globalAlpha = 0.7;
+        
+        // First draw the image
         this.ctx.drawImage(
             img,
+            -icon.size / 2,
+            -icon.size / 2,
+            icon.size,
+            icon.size
+        );
+        
+        // Apply color overlay using composite mode
+        this.ctx.globalCompositeOperation = 'source-atop';
+        this.ctx.fillStyle = this.iconColors[icon.imageIndex] || '#2C4251';
+        this.ctx.globalAlpha = 0.85;
+        this.ctx.fillRect(
             -icon.size / 2,
             -icon.size / 2,
             icon.size,
