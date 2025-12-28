@@ -38,12 +38,29 @@
         </div>
         @php
             $categoryColors = ['coral', 'mint', 'lavender', 'gold', 'rose', 'sky'];
+            $categoryIcons = [
+                'electronics' => 'responsive.png',
+                'clothing' => 'fashion.png',
+                'home-kitchen' => 'kitchen-set.png',
+                'beauty' => 'skin-care.png',
+                'sports' => 'sports.png',
+                'auto' => 'car(1).png',
+                
+            ];
         @endphp
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach(($categories ?? [])->take(6) as $index => $category)
-                @php $color = $categoryColors[$index % count($categoryColors)]; @endphp
+                @php 
+                    $color = $categoryColors[$index % count($categoryColors)];
+                    $icon = $categoryIcons[$category->slug] ?? null;
+                @endphp
                 <a href="{{ route('home', ['category' => $category->slug]) }}" 
                    class="group relative flex items-center gap-4 rounded-2xl bg-[#2C4251] p-5 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                    @if($icon)
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+                            <img src="{{ asset('icons_listing/' . $icon) }}" alt="{{ $category->name }}" class="h-8 w-8 object-contain brightness-0 invert">
+                        </div>
+                    @endif
                     <div class="flex-1">
                         <span class="font-semibold text-white">{{ $category->name }}</span>
                         <p class="mt-0.5 text-sm text-white/70">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
