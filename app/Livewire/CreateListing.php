@@ -20,6 +20,7 @@ class CreateListing extends Component
     public string $condition = 'used';
     public string $location = '';
     public array $photos = [];
+    public $newPhotos = [];
 
     protected function rules(): array
     {
@@ -49,10 +50,20 @@ class CreateListing extends Component
         'photos.*.max' => 'Each image must be less than 2MB.',
     ];
 
-    public function updatedPhotos()
+    public function updatedNewPhotos()
     {
-        $this->validateOnly('photos');
-        $this->validateOnly('photos.*');
+        $this->validate([
+            'newPhotos.*' => 'image|max:2048',
+        ]);
+
+        // Append new photos to existing ones (max 5 total)
+        foreach ($this->newPhotos as $photo) {
+            if (count($this->photos) < 5) {
+                $this->photos[] = $photo;
+            }
+        }
+        
+        $this->newPhotos = [];
     }
 
     public function removePhoto(int $index): void

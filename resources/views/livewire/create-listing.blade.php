@@ -126,13 +126,10 @@
                         <p class="mt-2 text-sm text-gray-600">Click to upload photos</p>
                         <p class="mt-1 text-xs text-gray-500">PNG, JPG, GIF up to 2MB each</p>
                     </div>
-                    <input type="file" wire:model="photos" multiple accept="image/*" class="hidden">
+                    <input type="file" wire:model="newPhotos" multiple accept="image/*" class="hidden">
                 </label>
             </div>
-            @error('photos')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-            @error('photos.*')
+            @error('newPhotos.*')
                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
             @enderror
 
@@ -154,10 +151,11 @@
                         </div>
                     @endforeach
                 </div>
+                <p class="mt-2 text-xs text-gray-500">{{ count($photos) }}/5 photos added</p>
             @endif
 
             <!-- Upload Progress -->
-            <div wire:loading wire:target="photos" class="mt-2">
+            <div wire:loading wire:target="newPhotos" class="mt-2">
                 <div class="flex items-center gap-2 text-sm text-gray-600">
                     <svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
