@@ -2,6 +2,8 @@
 
 A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpine.js, Livewire, Laravel). Swoply lets users swipe through listings, save favorites, message sellers, and complete purchases with Stripe integration.
 
+
+
 ## Features
 
 ### For guest
@@ -66,7 +68,7 @@ A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpin
 
 8. Start development server
    ```bash
-   npm run dev
+   npm run dev & php artisan serve
    ```
 
 ## Test Credentials
@@ -92,3 +94,16 @@ A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpin
 | Decline | 4000 0000 0000 0002 |
 | Requires Auth | 4000 0025 0000 3155 |
 
+## Screenshots
+
+![Screenshot 1](screenshots/screen1.png)
+
+![Screenshot 2](screenshots/screen2.png)
+
+![Screenshot 3](screenshots/screen3.png)
+
+![Screenshot 4](screenshots/screen4.png)
+
+![Screenshot 5](screenshots/screen5.png)
+
+![Screenshot 6](screenshots/screen6.png)
