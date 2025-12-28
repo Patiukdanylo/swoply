@@ -7,24 +7,7 @@ use App\Models\User;
 use App\Models\Product;
 use App\Models\Message;
 
-/**
- * ============================================
- * SWIPE MARKETPLACE - SEEDED CREDENTIALS
- * ============================================
- * 
- * ADMIN:
- *   Email:    admin@swipe.test
- *   Password: password
- * 
- * REGULAR USERS:
- *   Email:    user1@swipe.test  |  Password: password
- *   Email:    user2@swipe.test  |  Password: password
- *   Email:    user3@swipe.test  |  Password: password
- *   Email:    user4@swipe.test  |  Password: password
- *   Email:    user5@swipe.test  |  Password: password
- * 
- * ============================================
- */
+
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
