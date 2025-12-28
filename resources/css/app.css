@@ -67,6 +67,17 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentColor);
     }
+
+    /* Text Selection - Custom Colors */
+    ::selection {
+        background-color: #B6C649;
+        color: #2C4251;
+    }
+
+    ::-moz-selection {
+        background-color: #B6C649;
+        color: #2C4251;
+    }
 }
 
 [data-flux-field]:not(ui-radio, ui-checkbox) {
