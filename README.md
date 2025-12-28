@@ -4,6 +4,12 @@ A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpin
 
 ## Features
 
+### For guest
+- **Browse** - Browse listings with an intuitive swipe interface (like/pass)
+- **Create Account** - Create an account to save liked items, message sellers, and complete purchases
+- **Login** - Login to save liked items, message sellers, and complete purchases
+
+
 ### For Users
 - **Swipe Discovery** - Browse listings with an intuitive swipe interface (like/pass)
 - **Create Listings** - Sell items with multiple photos, categories, conditions, and locations
