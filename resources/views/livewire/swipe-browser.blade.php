@@ -1,33 +1,35 @@
-<div class="min-h-screen bg-gradient-to-br from-zinc-50 via-white to-lavender/10">
+<div class="min-h-screen bg-gradient-to-br from-[#C1C1C1]/10 via-white to-[#D16666]/5">
     <div class="mx-auto max-w-2xl px-4 py-6">
         
         <!-- Header Section -->
         <div class="mb-6 flex items-center justify-between">
             <div>
-                <h1 class="text-2xl font-bold text-jet">Discover</h1>
-                <p class="text-sm text-slate">Find your next treasure</p>
+                <h1 class="text-2xl font-bold text-[#2C4251]">
+                    <span class="bg-gradient-to-r from-[#D16666] to-rose-400 bg-clip-text text-transparent">Swiply</span>
+                </h1>
+                <p class="text-sm text-[#C1C1C1]">Find your next treasure</p>
             </div>
             <div class="flex items-center gap-3">
                 <!-- Stats -->
                 @auth
-                <div class="hidden sm:flex items-center gap-4 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-silver/30">
+                <div class="hidden sm:flex items-center gap-4 rounded-full bg-white px-4 py-2 shadow-md ring-1 ring-[#C1C1C1]/30">
                     <div class="flex items-center gap-1.5">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-sky/20 text-sky">
+                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-[#2C4251]/10 text-[#2C4251]">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-jet">{{ $viewedCount }}</span>
+                        <span class="text-sm font-medium text-[#2C4251]">{{ $viewedCount }}</span>
                     </div>
-                    <div class="h-4 w-px bg-silver/50"></div>
+                    <div class="h-4 w-px bg-[#C1C1C1]/50"></div>
                     <div class="flex items-center gap-1.5">
-                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-mint/20 text-mint">
+                        <div class="flex h-6 w-6 items-center justify-center rounded-full bg-[#B6C649]/20 text-[#B6C649]">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                             </svg>
                         </div>
-                        <span class="text-sm font-medium text-jet">{{ $savedCount }}</span>
+                        <span class="text-sm font-medium text-[#2C4251]">{{ $savedCount }}</span>
                     </div>
                 </div>
                 @endauth
@@ -35,7 +37,7 @@
                 <!-- Filter Button -->
                 <button 
                     wire:click="toggleFilters"
-                    class="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-silver/30 transition-all duration-200 hover:bg-lavender/10 hover:ring-lavender/30 {{ $showFilters ? 'bg-lavender/20 ring-lavender/50 text-lavender' : 'text-slate' }}"
+                    class="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-[#C1C1C1]/30 transition-all duration-200 hover:bg-[#D16666]/10 hover:ring-[#D16666]/30 {{ $showFilters ? 'bg-[#D16666]/20 ring-[#D16666]/50 text-[#D16666]' : 'text-[#C1C1C1]' }}"
                 >
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
@@ -310,7 +312,7 @@
                                 </div>
                                 <span class="text-sm font-medium text-jet">{{ $currentListing->user?->name ?? 'Unknown' }}</span>
                             </div>
-                            <a href="{{ route('listing.show', $currentListing->id) }}" class="text-sm font-medium text-lavender hover:text-lavender/80">
+                            <a href="{{ route('listing.show', $currentListing->id) }}?from=swiply" class="text-sm font-medium text-lavender hover:text-lavender/80">
                                 View Details →
                             </a>
                         </div>
@@ -331,7 +333,7 @@
 
                     <!-- Info Button -->
                     <a 
-                        href="{{ route('listing.show', $currentListing->id) }}"
+                        href="{{ route('listing.show', $currentListing->id) }}?from=swiply"
                         class="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md ring-1 ring-silver/30 transition-all duration-300 hover:scale-110 hover:bg-sky/5 hover:ring-sky/30"
                     >
                         <svg class="h-5 w-5 text-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -353,8 +355,18 @@
         @endif
 
         <!-- Instructions -->
-        <div class="mt-8 text-center">
-            <p class="text-xs text-slate">Drag card or use buttons • Save items you like • Skip to see more</p>
+        <div class="mt-8 text-center space-y-2">
+            <p class="text-sm text-slate">Drag card or use buttons • Save items you like</p>
+            <div class="flex items-center justify-center gap-4 text-xs text-silver">
+                <span class="inline-flex items-center gap-1">
+                    <kbd class="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] shadow ring-1 ring-silver/30">←</kbd>
+                    <span>Skip</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                    <kbd class="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] shadow ring-1 ring-silver/30">→</kbd>
+                    <span>Save</span>
+                </span>
+            </div>
         </div>
     </div>
 
@@ -428,34 +440,75 @@
         deltaX: 0,
         deltaY: 0,
         isAnimating: false,
+        velocityX: 0,
+        lastX: 0,
+        lastTime: 0,
+        animationFrame: null,
+
+        init() {
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (this.isAnimating) return;
+                if (e.key === 'ArrowLeft' || e.key === 'a') {
+                    e.preventDefault();
+                    this.animateSwipe('left');
+                } else if (e.key === 'ArrowRight' || e.key === 'd') {
+                    e.preventDefault();
+                    this.animateSwipe('right');
+                }
+            });
+        },
 
         get cardStyle() {
             if (this.isAnimating) return '';
             if (!this.isDragging && this.deltaX === 0) return '';
-            const rotate = this.deltaX * 0.08;
-            const scale = 1 - Math.abs(this.deltaX) * 0.0005;
-            return `transform: translateX(${this.deltaX}px) rotate(${rotate}deg) scale(${Math.max(scale, 0.95)});`;
+            
+            // Smoother rotation and scale based on drag distance
+            const maxRotation = 15;
+            const rotationProgress = Math.min(Math.abs(this.deltaX) / 150, 1);
+            const rotate = Math.sign(this.deltaX) * rotationProgress * maxRotation;
+            
+            // Subtle scale effect
+            const scale = 1 - rotationProgress * 0.03;
+            
+            // Add slight Y offset for more natural feel
+            const yOffset = Math.abs(this.deltaX) * 0.05;
+            
+            return `transform: translateX(${this.deltaX}px) translateY(${yOffset}px) rotate(${rotate}deg) scale(${scale}); will-change: transform;`;
         },
 
         get cardBorderClass() {
-            if (this.deltaX > 80) return 'ring-4 ring-mint/50';
-            if (this.deltaX < -80) return 'ring-4 ring-slate/30';
+            const threshold = 60;
+            if (this.deltaX > threshold) return 'ring-4 ring-mint/60 shadow-mint/20';
+            if (this.deltaX < -threshold) return 'ring-4 ring-rose/40 shadow-rose/20';
             return '';
+        },
+
+        get swipeProgress() {
+            // Returns 0-1 based on how close to swiping
+            return Math.min(Math.abs(this.deltaX) / 100, 1);
         },
 
         startDrag(e) {
             if (this.isAnimating) return;
+            
+            // Prevent default to avoid text selection
+            if (e.type === 'mousedown') e.preventDefault();
+            
             this.isDragging = true;
             const point = e.touches ? e.touches[0] : e;
             this.startX = point.clientX;
             this.startY = point.clientY;
+            this.lastX = point.clientX;
+            this.lastTime = Date.now();
+            this.velocityX = 0;
 
             const onDrag = this.onDrag.bind(this);
             const endDrag = this.endDrag.bind(this);
 
             document.addEventListener('mousemove', onDrag);
             document.addEventListener('mouseup', endDrag);
-            document.addEventListener('touchmove', onDrag, { passive: true });
+            document.addEventListener('touchmove', onDrag, { passive: false });
             document.addEventListener('touchend', endDrag);
 
             this._onDrag = onDrag;
@@ -464,8 +517,24 @@
 
         onDrag(e) {
             if (!this.isDragging) return;
+            
+            // Prevent scrolling while swiping
+            if (e.cancelable) e.preventDefault();
+            
             const point = e.touches ? e.touches[0] : e;
-            this.deltaX = point.clientX - this.startX;
+            const currentX = point.clientX;
+            const currentTime = Date.now();
+            
+            // Calculate velocity for momentum
+            const dt = currentTime - this.lastTime;
+            if (dt > 0) {
+                this.velocityX = (currentX - this.lastX) / dt * 16; // Normalize to ~60fps
+            }
+            
+            this.lastX = currentX;
+            this.lastTime = currentTime;
+            
+            this.deltaX = currentX - this.startX;
             this.deltaY = point.clientY - this.startY;
         },
 
@@ -476,13 +545,33 @@
             document.removeEventListener('touchmove', this._onDrag);
             document.removeEventListener('touchend', this._endDrag);
 
-            if (this.deltaX > 100) {
+            // Use velocity for faster/more responsive swipes
+            const velocityThreshold = 5;
+            const distanceThreshold = 80;
+            
+            const shouldSwipeRight = this.deltaX > distanceThreshold || (this.deltaX > 30 && this.velocityX > velocityThreshold);
+            const shouldSwipeLeft = this.deltaX < -distanceThreshold || (this.deltaX < -30 && this.velocityX < -velocityThreshold);
+
+            if (shouldSwipeRight) {
                 this.animateSwipe('right');
-            } else if (this.deltaX < -100) {
+            } else if (shouldSwipeLeft) {
                 this.animateSwipe('left');
             } else {
-                this.resetPosition();
+                this.springBack();
             }
+        },
+
+        springBack() {
+            // Smooth spring animation back to center
+            const card = this.$refs.card;
+            card.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            card.style.transform = '';
+            
+            setTimeout(() => {
+                card.style.transition = '';
+                this.deltaX = 0;
+                this.deltaY = 0;
+            }, 500);
         },
 
         animateSwipe(direction) {
@@ -490,12 +579,25 @@
             this.isAnimating = true;
             
             const card = this.$refs.card;
-            const targetX = direction === 'right' ? 500 : -500;
-            const rotation = direction === 'right' ? 20 : -20;
             
-            card.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease';
-            card.style.transform = `translateX(${targetX}px) rotate(${rotation}deg)`;
+            // Calculate exit position based on velocity for more natural feel
+            const baseDistance = 600;
+            const velocityBoost = Math.abs(this.velocityX) * 20;
+            const targetX = direction === 'right' ? baseDistance + velocityBoost : -(baseDistance + velocityBoost);
+            const rotation = direction === 'right' ? 25 : -25;
+            
+            // Faster, snappier animation with bounce
+            card.style.transition = 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease-out';
+            card.style.transform = `translateX(${targetX}px) rotate(${rotation}deg) scale(0.9)`;
             card.style.opacity = '0';
+            
+            // Trigger haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(direction === 'right' ? [30, 20, 30] : 20);
+            }
+            
+            // Show visual feedback
+            this.showSwipeFeedback(direction);
             
             setTimeout(() => {
                 if (direction === 'right') {
@@ -503,20 +605,80 @@
                 } else {
                     this.$wire.swipeLeft();
                 }
-            }, 350);
+            }, 280);
+        },
+
+        showSwipeFeedback(direction) {
+            // Create floating particles for visual feedback
+            if (direction === 'right') {
+                this.createParticles('save');
+            }
+        },
+
+        createParticles(type) {
+            const colors = type === 'save' ? ['#B6C649', '#8ED6B4', '#B6C649'] : ['#C1C1C1', '#9CA3AF'];
+            const container = this.$refs.card?.parentElement;
+            if (!container) return;
+            
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'absolute pointer-events-none';
+                particle.style.cssText = `
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[i % colors.length]};
+                    border-radius: 50%;
+                    left: 50%;
+                    top: 40%;
+                    z-index: 100;
+                `;
+                container.appendChild(particle);
+                
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 80 + Math.random() * 60;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                particle.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 600,
+                    easing: 'cubic-bezier(0, 0.5, 0.5, 1)'
+                }).onfinish = () => particle.remove();
+            }
         },
 
         onSwiped(detail) {
             setTimeout(() => {
-                this.resetPosition();
-                this.isAnimating = false;
-                const card = this.$refs.card;
-                if (card) {
+                this.resetCard();
+            }, 50);
+        },
+
+        resetCard() {
+            this.deltaX = 0;
+            this.deltaY = 0;
+            this.velocityX = 0;
+            this.isAnimating = false;
+            
+            const card = this.$refs.card;
+            if (card) {
+                // Quick fade-in for new card
+                card.style.transition = 'none';
+                card.style.transform = 'scale(0.95) translateY(20px)';
+                card.style.opacity = '0';
+                
+                // Force reflow
+                card.offsetHeight;
+                
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease-out';
+                card.style.transform = '';
+                card.style.opacity = '1';
+                
+                setTimeout(() => {
                     card.style.transition = '';
-                    card.style.transform = '';
-                    card.style.opacity = '1';
-                }
-            }, 100);
+                }, 300);
+            }
         },
 
         resetPosition() {

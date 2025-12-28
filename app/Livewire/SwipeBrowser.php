@@ -31,8 +31,36 @@ class SwipeBrowser extends Component
 
     public function mount(): void
     {
-        $this->loadNextListing();
+        // Check if resuming from a specific listing (coming back from details view)
+        $resumeId = request()->query('resume');
+        
+        if ($resumeId) {
+            $this->loadSpecificListing((int) $resumeId);
+        } else {
+            $this->loadNextListing();
+        }
+        
         $this->loadStats();
+    }
+    
+    public function loadSpecificListing(int $productId): void
+    {
+        $user = Auth::user();
+        
+        // Load the specific product
+        $product = Product::with(['user', 'category', 'images'])
+            ->where('id', $productId)
+            ->where('status', 'active')
+            ->first();
+        
+        // Verify the product exists and user can view it (not their own listing)
+        if ($product && (!$user || $product->user_id !== $user->id)) {
+            $this->currentListing = $product;
+            $this->noMoreItems = false;
+        } else {
+            // Fall back to loading next listing if product not found or invalid
+            $this->loadNextListing();
+        }
     }
 
     public function loadStats(): void
