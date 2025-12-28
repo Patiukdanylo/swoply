@@ -16,30 +16,79 @@
     @endif
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <!-- Images Section -->
-        <div>
+        <!-- Images Section with Alpine.js Lightbox -->
+        <div x-data="{ 
+            lightboxOpen: false, 
+            currentImage: 0,
+            images: {{ $listing->images->pluck('image_path')->map(fn($p) => asset('storage/' . $p))->toJson() }},
+            openLightbox(index) { this.currentImage = index; this.lightboxOpen = true; },
+            next() { this.currentImage = (this.currentImage + 1) % this.images.length; },
+            prev() { this.currentImage = (this.currentImage - 1 + this.images.length) % this.images.length; }
+        }" @keydown.escape.window="lightboxOpen = false" @keydown.arrow-right.window="if(lightboxOpen) next()" @keydown.arrow-left.window="if(lightboxOpen) prev()">
             @if($listing->images->count() > 0)
                 <div class="space-y-4">
-                    <div class="aspect-square overflow-hidden rounded-xl bg-gray-100">
+                    <div class="aspect-square cursor-zoom-in overflow-hidden rounded-xl bg-gray-100" @click="openLightbox(0)">
                         <img 
                             src="{{ asset('storage/' . $listing->images->first()->image_path) }}" 
                             alt="{{ $listing->title }}"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full object-cover transition duration-300 hover:scale-105"
                         >
                     </div>
                     @if($listing->images->count() > 1)
                         <div class="grid grid-cols-4 gap-2">
-                            @foreach($listing->images as $image)
-                                <div class="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                            @foreach($listing->images as $index => $image)
+                                <div class="aspect-square cursor-zoom-in overflow-hidden rounded-lg bg-gray-100" @click="openLightbox({{ $index }})">
                                     <img 
                                         src="{{ asset('storage/' . $image->image_path) }}" 
                                         alt="{{ $listing->title }}"
-                                        class="h-full w-full object-cover"
+                                        class="h-full w-full object-cover transition duration-300 hover:scale-105"
                                     >
                                 </div>
                             @endforeach
                         </div>
                     @endif
+                </div>
+
+                <!-- Lightbox Modal -->
+                <div x-show="lightboxOpen" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0"
+                     x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0"
+                     class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+                     @click.self="lightboxOpen = false"
+                     style="display: none;">
+                    
+                    <!-- Close button -->
+                    <button @click="lightboxOpen = false" class="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+
+                    <!-- Previous button -->
+                    <button @click="prev()" x-show="images.length > 1" class="absolute left-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+
+                    <!-- Image -->
+                    <img :src="images[currentImage]" class="max-h-[85vh] max-w-[85vw] rounded-lg object-contain">
+
+                    <!-- Next button -->
+                    <button @click="next()" x-show="images.length > 1" class="absolute right-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+
+                    <!-- Image counter -->
+                    <div x-show="images.length > 1" class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-4 py-2 text-sm text-white">
+                        <span x-text="currentImage + 1"></span> / <span x-text="images.length"></span>
+                    </div>
                 </div>
             @else
                 <div class="flex aspect-square items-center justify-center rounded-xl bg-gray-100">
@@ -51,7 +100,7 @@
                     </div>
                 </div>
             @endif
-        </div>
+        </div> <!-- End of Alpine x-data -->
 
         <!-- Details Section -->
         <div>
@@ -122,14 +171,32 @@
                     @if(Auth::id() === $listing->user_id)
                         <a 
                             href="{{ route('listing.edit', $listing->id) }}" 
-                            class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                            class="block w-full rounded-xl bg-jet px-4 py-3 text-center font-semibold text-white transition hover:bg-jet/90"
                         >
                             Edit Listing
                         </a>
                     @else
+                        @if($listing->status === 'active')
+                            <a 
+                                href="{{ route('checkout', $listing->id) }}"
+                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-coral to-rose px-4 py-3 font-semibold text-white shadow-lg shadow-coral/30 transition hover:shadow-xl"
+                            >
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                                Buy Now
+                            </a>
+                        @else
+                            <div class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate/20 px-4 py-3 font-semibold text-slate">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                </svg>
+                                Item Sold
+                            </div>
+                        @endif
                         <a 
                             href="{{ route('conversation', ['user' => $listing->user_id, 'listing' => $listing->id]) }}"
-                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-3 font-semibold text-white transition hover:bg-gray-800"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl bg-jet px-4 py-3 font-semibold text-white transition hover:bg-jet/90"
                         >
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"></path>
@@ -140,9 +207,9 @@
                 @else
                     <a 
                         href="{{ route('login') }}" 
-                        class="block w-full rounded-lg bg-gray-900 px-4 py-3 text-center font-semibold text-white transition hover:bg-gray-800"
+                        class="block w-full rounded-xl bg-gradient-to-r from-coral to-rose px-4 py-3 text-center font-semibold text-white shadow-lg shadow-coral/30 transition hover:shadow-xl"
                     >
-                        Login to Contact Seller
+                        Login to Buy
                     </a>
                 @endauth
             </div>
