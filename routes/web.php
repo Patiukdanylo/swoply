@@ -23,6 +23,7 @@ use App\Livewire\Admin\AdminUsers;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\MarketplaceController;
+use App\Livewire\Contact;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,6 +47,9 @@ Route::get('/listing/{listing}', ShowListing::class)->name('listing.show');
 
 // Alias for home route
 Route::get('/', [MarketplaceController::class, 'index'])->name('home');
+
+// Contact page
+Route::get('/contact', Contact::class)->name('contact');
 
 /*
 |--------------------------------------------------------------------------
