@@ -52,10 +52,222 @@
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: #B6C649;
+        --color-accent-content: #B6C649;
+        --color-accent-foreground: #1a1a1a;
     }
+}
+
+/* ============================================
+   DARK THEME - Comprehensive Styling
+   ============================================ */
+
+/* Dark mode base styles */
+.dark body {
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f) !important;
+    color: #e5e5e5;
+}
+
+/* Dark mode for main content areas */
+.dark .bg-white {
+    background-color: #1e1e1e !important;
+}
+
+.dark .bg-zinc-50,
+.dark .bg-gray-50 {
+    background-color: #1a1a1a !important;
+}
+
+.dark .bg-zinc-100,
+.dark .bg-gray-100 {
+    background-color: #252525 !important;
+}
+
+/* Dark mode gradients */
+.dark .bg-gradient-to-b,
+.dark .bg-gradient-to-br {
+    --tw-gradient-from: #1a1a1a !important;
+    --tw-gradient-to: #0f0f0f !important;
+}
+
+/* Dark mode text colors */
+.dark .text-\[\#2C4251\] {
+    color: #e5e5e5 !important;
+}
+
+.dark .text-\[\#C1C1C1\] {
+    color: #888888 !important;
+}
+
+.dark .text-zinc-500,
+.dark .text-zinc-600,
+.dark .text-gray-500,
+.dark .text-gray-600 {
+    color: #a0a0a0 !important;
+}
+
+.dark .text-zinc-400,
+.dark .text-gray-400 {
+    color: #888888 !important;
+}
+
+.dark .text-zinc-700,
+.dark .text-zinc-800,
+.dark .text-zinc-900,
+.dark .text-gray-700,
+.dark .text-gray-800,
+.dark .text-gray-900 {
+    color: #e5e5e5 !important;
+}
+
+/* Dark mode borders */
+.dark .border-zinc-100,
+.dark .border-zinc-200,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-\[\#C1C1C1\]\/20 {
+    border-color: #333333 !important;
+}
+
+.dark .ring-\[\#C1C1C1\]\/20,
+.dark .ring-black\/5 {
+    --tw-ring-color: rgba(80, 80, 80, 0.3) !important;
+}
+
+/* Dark mode cards and containers */
+.dark .rounded-2xl.bg-white,
+.dark .rounded-xl.bg-white,
+.dark .rounded-lg.bg-white {
+    background-color: #1e1e1e !important;
+    border-color: #333333 !important;
+}
+
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+    --tw-shadow-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Dark mode for specific app colors */
+.dark .bg-\[\#B6C649\]\/5,
+.dark .bg-\[\#B6C649\]\/10,
+.dark .bg-\[\#B6C649\]\/20 {
+    background-color: rgba(182, 198, 73, 0.15) !important;
+}
+
+/* Dark mode hover states */
+.dark .hover\:bg-zinc-50:hover,
+.dark .hover\:bg-zinc-100:hover,
+.dark .hover\:bg-gray-50:hover {
+    background-color: #2a2a2a !important;
+}
+
+/* Dark mode inputs and form elements */
+.dark input,
+.dark textarea,
+.dark select {
+    background-color: #252525 !important;
+    border-color: #404040 !important;
+    color: #e5e5e5 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #666666 !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+    border-color: #B6C649 !important;
+    --tw-ring-color: rgba(182, 198, 73, 0.3) !important;
+}
+
+/* Dark mode sidebar - keep it dark (already dark) */
+.dark aside.bg-\[\#2C4251\] {
+    background-color: #151515 !important;
+}
+
+/* Dark mode mobile header */
+.dark header.bg-white {
+    background-color: #1a1a1a !important;
+    border-color: #333333 !important;
+}
+
+/* Dark mode dropdowns */
+.dark .bg-white.shadow-xl,
+.dark .bg-white.rounded-2xl {
+    background-color: #1e1e1e !important;
+}
+
+/* Dark mode for product cards */
+.dark .group.overflow-hidden.rounded-2xl.bg-white {
+    background-color: #1e1e1e !important;
+}
+
+/* Dark mode settings pages */
+.dark [class*="settings"] .bg-white {
+    background-color: #1e1e1e !important;
+}
+
+/* Dark mode selection */
+.dark ::selection {
+    background-color: #B6C649;
+    color: #1a1a1a;
+}
+
+.dark ::-moz-selection {
+    background-color: #B6C649;
+    color: #1a1a1a;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #404040;
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #505050;
+}
+
+/* Dark mode for specific UI elements */
+.dark .divide-zinc-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-zinc-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #333333 !important;
+}
+
+/* Dark mode badges and pills */
+.dark .bg-zinc-100,
+.dark .bg-zinc-200 {
+    background-color: #2a2a2a !important;
+}
+
+/* Keep accent colors vibrant in dark mode */
+.dark .bg-\[\#B6C649\] {
+    background-color: #B6C649 !important;
+}
+
+.dark .text-\[\#B6C649\] {
+    color: #c4d45a !important;
+}
+
+.dark .bg-\[\#D16666\] {
+    background-color: #D16666 !important;
+}
+
+.dark .text-\[\#D16666\] {
+    color: #e07777 !important;
 }
 
 @layer base {
