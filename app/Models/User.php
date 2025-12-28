@@ -30,6 +30,7 @@ class User extends Authenticatable
         'postal_code',
         'country',
         'date_of_birth',
+        'avatar',
     ];
 
     /**
@@ -67,11 +68,6 @@ class User extends Authenticatable
             ->take(2)
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
-    }
-
-    public function avatarUrl(): ?string
-    {
-        return $this->avatar ? asset('storage/' . $this->avatar) : null;
     }
 
     public function isAdmin(): bool
