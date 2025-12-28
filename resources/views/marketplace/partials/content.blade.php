@@ -3,21 +3,29 @@
     <!-- Hero Section with Logo (only for guests) -->
     <section class="mb-16 flex flex-col items-center justify-center py-16 text-center">
         <a href="{{ route('home') }}" class="mb-8 transition-transform duration-300 hover:scale-105">
-            <img src="{{ asset('images/Logo.svg') }}" alt="Logo" class="h-24 w-auto">
+            <img src="{{ asset('images/1.svg') }}" alt="Logo" class="h-24 w-auto">
         </a>
-        <h1 class="text-4xl font-bold text-jet sm:text-5xl">
-            The Best Marketplace
-        </h1>
         <p class="mt-4 max-w-2xl text-lg text-slate">
             Discover amazing deals from your community. Buy and sell with ease — your next treasure is just a click away.
         </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="{{ route('register') }}" class="rounded-full bg-coral px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-coral/30 transition-all duration-200 hover:bg-coral/90 hover:shadow-xl">
-                Get Started
-            </a>
-            <a href="#listings" class="rounded-full bg-white px-8 py-3 text-sm font-semibold text-jet ring-1 ring-silver/50 transition-all duration-200 hover:bg-zinc-50 hover:shadow-md">
-                Browse Items
-            </a>
+    
+
+        <!-- Search Form -->
+        <div class="mt-12 flex justify-center">
+            <form method="GET" action="{{ route('home') }}" class="w-full">
+                <div class="relative">
+                    <input
+                        name="q"
+                        value="{{ request('q') }}"
+                        type="text"
+                        placeholder="Search for anything..."
+                        class="w-full rounded-full border-0 bg-white py-4 pl-16 pr-100 text-lg text-jet placeholder-slate/60 shadow-xl ring-2 ring-silver/50 transition-all duration-200 focus:ring-4 focus:ring-coral focus:shadow-2xl focus:outline-none"
+                    >
+                    <svg class="absolute left-6 top-1/2 h-7 w-7 -translate-y-1/2 text-slate" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </form>
         </div>
     </section>
     @endguest
@@ -35,17 +43,12 @@
             @foreach(($categories ?? [])->take(6) as $index => $category)
                 @php $color = $categoryColors[$index % count($categoryColors)]; @endphp
                 <a href="{{ route('home', ['category' => $category->slug]) }}" 
-                   class="group relative flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-silver/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:ring-{{ $color }}/30">
-                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-{{ $color }}/20 to-{{ $color }}/5 text-{{ $color }} transition-transform duration-300 group-hover:scale-110">
-                        <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                        </svg>
-                    </div>
+                   class="group relative flex items-center gap-4 rounded-2xl bg-lime p-5 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <div class="flex-1">
-                        <span class="font-medium text-jet">{{ $category->name }}</span>
-                        <p class="mt-0.5 text-sm text-slate">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
+                        <span class="font-semibold text-jet">{{ $category->name }}</span>
+                        <p class="mt-0.5 text-sm text-jet/70">{{ $category->products_count }} {{ Str::plural('item', $category->products_count) }}</p>
                     </div>
-                    <svg class="h-5 w-5 text-silver transition-all duration-300 group-hover:translate-x-1 group-hover:text-{{ $color }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="h-5 w-5 text-jet/60 transition-all duration-300 group-hover:translate-x-1 group-hover:text-jet" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                     </svg>
                 </a>
