@@ -1,6 +1,10 @@
-# Swoply - Marketplace
+# Swoply — Marketplace
 
 A modern, second-hand marketplace built with the TALL stack (Tailwind CSS, Alpine.js, Livewire, Laravel). Swoply lets users swipe through listings, save favorites, message sellers, and complete purchases with Stripe integration.
+
+**Stack:** Laravel 12 · Livewire · Alpine.js · Tailwind CSS · MySQL · Stripe · Laravel Fortify (2FA)
+
+<sub>Built solo as my individual project for the Web Development course at Thomas More University (2025–26). ~90 commits from empty starter kit to the app below.</sub>
 
 
 
